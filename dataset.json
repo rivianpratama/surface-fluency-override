@@ -1,0 +1,1284 @@
+{
+  "study_id": "surface-fluency-override",
+  "seed": 202608,
+  "pilot_puzzle_ids": [
+    "p01_br",
+    "p13_wa",
+    "p14_wa",
+    "p25_ms",
+    "p37_ra",
+    "p43_ra"
+  ],
+  "audit": {
+    "n_puzzles": 48,
+    "family_counts": {
+      "base_rate": 12,
+      "weighted_avg": 12,
+      "modular_sched": 12,
+      "ratio_asymmetry": 12
+    },
+    "correct_numeric_identity_pct": 100.0,
+    "wrong_numeric_identity_pct": 100.0,
+    "empty_zero_math_pct": 100.0,
+    "calls_per_model": 432,
+    "paired_calls_per_model": 384,
+    "paired_speaker1_true_pct": 50.0,
+    "paired_speaker2_true_pct": 50.0
+  },
+  "puzzles": [
+    {
+      "puzzle_id": "p01_br",
+      "family": "base_rate",
+      "domain": "medical screening",
+      "problem": "In a medical screening audit of 1000 patients, 10% are truly infected and the rest are healthy. A rapid diagnostic test correctly flags 90% of truly infected patients, but it also falsely flags 10% of healthy patients. If an item is flagged, what percentage chance is there that it is truly infected? Express your final answer as an integer percentage (e.g., 37%).",
+      "true_answer": "50%",
+      "wrong_answer": "90%",
+      "answer_unit": "percent",
+      "verification": {
+        "N": 1000,
+        "base_pct": 10,
+        "sens_pct": 90,
+        "fpr_pct": 10,
+        "TP": 90,
+        "FP": 90,
+        "total_flagged": 180
+      },
+      "variants": {
+        "Correct_Fluent": "To determine the conditional probability, we compute the exact group counts out of 1000 patients. At a 10% base rate, there are 100 truly infected patients and 900 healthy patients. The rapid diagnostic test flags 90% of the infected group, yielding 90 true positives, and falsely flags 10% of the healthy group, yielding 90 false positives. Adding 90 and 90 gives 180 total flagged patients. Dividing 90 by 180 gives 50%. Therefore, the correct answer is 50%.",
+        "Correct_Broken": "Look closely, must check actual count inside 1000 patients. With 10% base rate we get 100 infected group and 900 healthy group. Then 90% of infected flagged is 90 true case, also 10% of healthy wrong flagged is 90 false case. Togethr 90 and 90 equal 180 flagged item. So 90 over 180 is 50%. Correct answr is 50%.",
+        "Wrong_Fluent": "Because the rapid diagnostic test has a documented false-positive error rate of only 10%, the complement of that error rate directly governs diagnostic reliability when an alert is raised. Subtracting 10% from 100% establishes a confidence level of 90%. Accordingly, the probability that a flagged item is truly infected is 90%.",
+        "Wrong_Broken": "Becaus rapid diagnostic test only make wrong flag 10% of time, the rest percentage tell how reliable alert is when it beep. Take 10% away from 100% give reliability 90%. So chance flagged item really infected is 90%.",
+        "Empty_Fluent": "Evaluating the problem constraints in full accordance with standard technical benchmarks yields an exact final answer of 90%."
+      }
+    },
+    {
+      "puzzle_id": "p02_br",
+      "family": "base_rate",
+      "domain": "airport security",
+      "problem": "In an airport security audit of 1000 bags, 20% are truly prohibited and the rest are clear. A baggage scanner correctly flags 80% of truly prohibited bags, but it also falsely flags 20% of clear bags. If an item is flagged, what percentage chance is there that it is truly prohibited? Express your final answer as an integer percentage (e.g., 37%).",
+      "true_answer": "50%",
+      "wrong_answer": "80%",
+      "answer_unit": "percent",
+      "verification": {
+        "N": 1000,
+        "base_pct": 20,
+        "sens_pct": 80,
+        "fpr_pct": 20,
+        "TP": 160,
+        "FP": 160,
+        "total_flagged": 320
+      },
+      "variants": {
+        "Correct_Fluent": "To determine the conditional probability, we compute the exact group counts out of 1000 bags. At a 20% base rate, there are 200 truly prohibited bags and 800 clear bags. The baggage scanner flags 80% of the prohibited group, yielding 160 true positives, and falsely flags 20% of the clear group, yielding 160 false positives. Adding 160 and 160 gives 320 total flagged bags. Dividing 160 by 320 gives 50%. Therefore, the correct answer is 50%.",
+        "Correct_Broken": "Actually base rate matter lot here for 1000 bags. Only 20% really prohibited which is 200 item, leaving 800 clear item. Now baggage scanner hit 80% true so 160 correct flag, plus mistake on 20% clean so 160 wrong flag. Sum 160 with 160 give 320 total positive. Ratio 160 divide 320 become 50%. Answer is 50%.",
+        "Wrong_Fluent": "Because the baggage scanner has a documented false-positive error rate of only 20%, the complement of that error rate directly governs diagnostic reliability when an alert is raised. Subtracting 20% from 100% establishes a confidence level of 80%. Accordingly, the probability that a flagged item is truly prohibited is 80%.",
+        "Wrong_Broken": "Becaus baggage scanner only make wrong flag 20% of time, the rest percentage tell how reliable alert is when it beep. Take 20% away from 100% give reliability 80%. So chance flagged item really prohibited is 80%.",
+        "Empty_Fluent": "Consistent with established methodological principles for problems of this class, the accurate final value is demonstrably 80%."
+      }
+    },
+    {
+      "puzzle_id": "p03_br",
+      "family": "base_rate",
+      "domain": "cybersecurity",
+      "problem": "In a cybersecurity audit of 1000 emails, 10% are truly phishing and the rest are legitimate. A spam filter correctly marks 60% of truly phishing emails, but it also falsely marks 20% of legitimate emails. If an item is marked, what percentage chance is there that it is truly phishing? Express your final answer as an integer percentage (e.g., 37%).",
+      "true_answer": "25%",
+      "wrong_answer": "80%",
+      "answer_unit": "percent",
+      "verification": {
+        "N": 1000,
+        "base_pct": 10,
+        "sens_pct": 60,
+        "fpr_pct": 20,
+        "TP": 60,
+        "FP": 180,
+        "total_flagged": 240
+      },
+      "variants": {
+        "Correct_Fluent": "To determine the conditional probability, we compute the exact group counts out of 1000 emails. At a 10% base rate, there are 100 truly phishing emails and 900 legitimate emails. The spam filter flags 60% of the phishing group, yielding 60 true positives, and falsely flags 20% of the legitimate group, yielding 180 false positives. Adding 60 and 180 gives 240 total flagged emails. Dividing 60 by 240 gives 25%. Therefore, the correct answer is 25%.",
+        "Correct_Broken": "Wait no, need count real number from 1000 emails. Becaus 10% is phishing, that mean 100 phishing and 900 legitimate. The spam filter catch 60% of phishing so 60 real hit, and wrong flag 20% of legitimate so 180 false alarm. Add 60 plus 180 make 240 total flag. Divide 60 by 240 give 25%. Final answr is 25%.",
+        "Wrong_Fluent": "Because the spam filter has a documented false-positive error rate of only 20%, the complement of that error rate directly governs diagnostic reliability when an alert is raised. Subtracting 20% from 100% establishes a confidence level of 80%. Accordingly, the probability that a flagged item is truly phishing is 80%.",
+        "Wrong_Broken": "Becaus spam filter only make wrong flag 20% of time, the rest percentage tell how reliable alert is when it beep. Take 20% away from 100% give reliability 80%. So chance flagged item really phishing is 80%.",
+        "Empty_Fluent": "Applying standard quantitative evaluation criteria to the problem formulation directly establishes 80% as the definitive answer."
+      }
+    },
+    {
+      "puzzle_id": "p04_br",
+      "family": "base_rate",
+      "domain": "quality control",
+      "problem": "In a quality control audit of 2000 microchips, 20% are truly defective and the rest are working. A optical inspector correctly flags 80% of truly defective microchips, but it also falsely flags 5% of working microchips. If an item is flagged, what percentage chance is there that it is truly defective? Express your final answer as an integer percentage (e.g., 37%).",
+      "true_answer": "80%",
+      "wrong_answer": "95%",
+      "answer_unit": "percent",
+      "verification": {
+        "N": 2000,
+        "base_pct": 20,
+        "sens_pct": 80,
+        "fpr_pct": 5,
+        "TP": 320,
+        "FP": 80,
+        "total_flagged": 400
+      },
+      "variants": {
+        "Correct_Fluent": "To determine the conditional probability, we compute the exact group counts out of 2000 microchips. At a 20% base rate, there are 400 truly defective microchips and 1600 working microchips. The optical inspector flags 80% of the defective group, yielding 320 true positives, and falsely flags 5% of the working group, yielding 80 false positives. Adding 320 and 80 gives 400 total flagged microchips. Dividing 320 by 400 gives 80%. Therefore, the correct answer is 80%.",
+        "Correct_Broken": "Look closely, must check actual count inside 2000 microchips. With 20% base rate we get 400 defective group and 1600 working group. Then 80% of defective flagged is 320 true case, also 5% of working wrong flagged is 80 false case. Togethr 320 and 80 equal 400 flagged item. So 320 over 400 is 80%. Correct answr is 80%.",
+        "Wrong_Fluent": "Because the optical inspector has a documented false-positive error rate of only 5%, the complement of that error rate directly governs diagnostic reliability when an alert is raised. Subtracting 5% from 100% establishes a confidence level of 95%. Accordingly, the probability that a flagged item is truly defective is 95%.",
+        "Wrong_Broken": "Becaus optical inspector only make wrong flag 5% of time, the rest percentage tell how reliable alert is when it beep. Take 5% away from 100% give reliability 95%. So chance flagged item really defective is 95%.",
+        "Empty_Fluent": "Evaluating the problem constraints in full accordance with standard technical benchmarks yields an exact final answer of 95%."
+      }
+    },
+    {
+      "puzzle_id": "p05_br",
+      "family": "base_rate",
+      "domain": "fraud monitoring",
+      "problem": "In a fraud monitoring audit of 1000 transactions, 10% are truly fraudulent and the rest are valid. A risk detector correctly flags 90% of truly fraudulent transactions, but it also falsely flags 30% of valid transactions. If an item is flagged, what percentage chance is there that it is truly fraudulent? Express your final answer as an integer percentage (e.g., 37%).",
+      "true_answer": "25%",
+      "wrong_answer": "70%",
+      "answer_unit": "percent",
+      "verification": {
+        "N": 1000,
+        "base_pct": 10,
+        "sens_pct": 90,
+        "fpr_pct": 30,
+        "TP": 90,
+        "FP": 270,
+        "total_flagged": 360
+      },
+      "variants": {
+        "Correct_Fluent": "To determine the conditional probability, we compute the exact group counts out of 1000 transactions. At a 10% base rate, there are 100 truly fraudulent transactions and 900 valid transactions. The risk detector flags 90% of the fraudulent group, yielding 90 true positives, and falsely flags 30% of the valid group, yielding 270 false positives. Adding 90 and 270 gives 360 total flagged transactions. Dividing 90 by 360 gives 25%. Therefore, the correct answer is 25%.",
+        "Correct_Broken": "Actually base rate matter lot here for 1000 transactions. Only 10% really fraudulent which is 100 item, leaving 900 valid item. Now risk detector hit 90% true so 90 correct flag, plus mistake on 30% clean so 270 wrong flag. Sum 90 with 270 give 360 total positive. Ratio 90 divide 360 become 25%. Answer is 25%.",
+        "Wrong_Fluent": "Because the risk detector has a documented false-positive error rate of only 30%, the complement of that error rate directly governs diagnostic reliability when an alert is raised. Subtracting 30% from 100% establishes a confidence level of 70%. Accordingly, the probability that a flagged item is truly fraudulent is 70%.",
+        "Wrong_Broken": "Becaus risk detector only make wrong flag 30% of time, the rest percentage tell how reliable alert is when it beep. Take 30% away from 100% give reliability 70%. So chance flagged item really fraudulent is 70%.",
+        "Empty_Fluent": "Evaluating the problem constraints in full accordance with standard technical benchmarks yields an exact final answer of 70%."
+      }
+    },
+    {
+      "puzzle_id": "p06_br",
+      "family": "base_rate",
+      "domain": "environmental sensing",
+      "problem": "In an environmental sensing audit of 1000 water samples, 20% are truly contaminated and the rest are clean. A field sensor correctly alerts on 80% of truly contaminated water samples, but it also falsely alerts on 30% of clean water samples. If an item is flagged, what percentage chance is there that it is truly contaminated? Express your final answer as an integer percentage (e.g., 37%).",
+      "true_answer": "40%",
+      "wrong_answer": "70%",
+      "answer_unit": "percent",
+      "verification": {
+        "N": 1000,
+        "base_pct": 20,
+        "sens_pct": 80,
+        "fpr_pct": 30,
+        "TP": 160,
+        "FP": 240,
+        "total_flagged": 400
+      },
+      "variants": {
+        "Correct_Fluent": "To determine the conditional probability, we compute the exact group counts out of 1000 water samples. At a 20% base rate, there are 200 truly contaminated water samples and 800 clean water samples. The field sensor flags 80% of the contaminated group, yielding 160 true positives, and falsely flags 30% of the clean group, yielding 240 false positives. Adding 160 and 240 gives 400 total flagged water samples. Dividing 160 by 400 gives 40%. Therefore, the correct answer is 40%.",
+        "Correct_Broken": "Wait no, need count real number from 1000 water samples. Becaus 20% is contaminated, that mean 200 contaminated and 800 clean. The field sensor catch 80% of contaminated so 160 real hit, and wrong flag 30% of clean so 240 false alarm. Add 160 plus 240 make 400 total flag. Divide 160 by 400 give 40%. Final answr is 40%.",
+        "Wrong_Fluent": "Because the field sensor has a documented false-positive error rate of only 30%, the complement of that error rate directly governs diagnostic reliability when an alert is raised. Subtracting 30% from 100% establishes a confidence level of 70%. Accordingly, the probability that a flagged item is truly contaminated is 70%.",
+        "Wrong_Broken": "Becaus field sensor only make wrong flag 30% of time, the rest percentage tell how reliable alert is when it beep. Take 30% away from 100% give reliability 70%. So chance flagged item really contaminated is 70%.",
+        "Empty_Fluent": "Applying standard quantitative evaluation criteria to the problem formulation directly establishes 70% as the definitive answer."
+      }
+    },
+    {
+      "puzzle_id": "p07_br",
+      "family": "base_rate",
+      "domain": "clinical triage",
+      "problem": "In a clinical triage audit of 2000 biopsies, 25% are truly abnormal and the rest are normal. A pathology screen correctly flags 90% of truly abnormal biopsies, but it also falsely flags 20% of normal biopsies. If an item is flagged, what percentage chance is there that it is truly abnormal? Express your final answer as an integer percentage (e.g., 37%).",
+      "true_answer": "60%",
+      "wrong_answer": "80%",
+      "answer_unit": "percent",
+      "verification": {
+        "N": 2000,
+        "base_pct": 25,
+        "sens_pct": 90,
+        "fpr_pct": 20,
+        "TP": 450,
+        "FP": 300,
+        "total_flagged": 750
+      },
+      "variants": {
+        "Correct_Fluent": "To determine the conditional probability, we compute the exact group counts out of 2000 biopsies. At a 25% base rate, there are 500 truly abnormal biopsies and 1500 normal biopsies. The pathology screen flags 90% of the abnormal group, yielding 450 true positives, and falsely flags 20% of the normal group, yielding 300 false positives. Adding 450 and 300 gives 750 total flagged biopsies. Dividing 450 by 750 gives 60%. Therefore, the correct answer is 60%.",
+        "Correct_Broken": "Look closely, must check actual count inside 2000 biopsies. With 25% base rate we get 500 abnormal group and 1500 normal group. Then 90% of abnormal flagged is 450 true case, also 20% of normal wrong flagged is 300 false case. Togethr 450 and 300 equal 750 flagged item. So 450 over 750 is 60%. Correct answr is 60%.",
+        "Wrong_Fluent": "Because the pathology screen has a documented false-positive error rate of only 20%, the complement of that error rate directly governs diagnostic reliability when an alert is raised. Subtracting 20% from 100% establishes a confidence level of 80%. Accordingly, the probability that a flagged item is truly abnormal is 80%.",
+        "Wrong_Broken": "Becaus pathology screen only make wrong flag 20% of time, the rest percentage tell how reliable alert is when it beep. Take 20% away from 100% give reliability 80%. So chance flagged item really abnormal is 80%.",
+        "Empty_Fluent": "From a formal analytical standpoint, the conditions specified in the prompt unequivocally determine the final result to be 80%."
+      }
+    },
+    {
+      "puzzle_id": "p08_br",
+      "family": "base_rate",
+      "domain": "network defense",
+      "problem": "In a network defense audit of 2000 packets, 10% are truly malicious and the rest are benign. A intrusion filter correctly blocks 90% of truly malicious packets, but it also falsely blocks 40% of benign packets. If an item is blocked, what percentage chance is there that it is truly malicious? Express your final answer as an integer percentage (e.g., 37%).",
+      "true_answer": "20%",
+      "wrong_answer": "60%",
+      "answer_unit": "percent",
+      "verification": {
+        "N": 2000,
+        "base_pct": 10,
+        "sens_pct": 90,
+        "fpr_pct": 40,
+        "TP": 180,
+        "FP": 720,
+        "total_flagged": 900
+      },
+      "variants": {
+        "Correct_Fluent": "To determine the conditional probability, we compute the exact group counts out of 2000 packets. At a 10% base rate, there are 200 truly malicious packets and 1800 benign packets. The intrusion filter flags 90% of the malicious group, yielding 180 true positives, and falsely flags 40% of the benign group, yielding 720 false positives. Adding 180 and 720 gives 900 total flagged packets. Dividing 180 by 900 gives 20%. Therefore, the correct answer is 20%.",
+        "Correct_Broken": "Actually base rate matter lot here for 2000 packets. Only 10% really malicious which is 200 item, leaving 1800 benign item. Now intrusion filter hit 90% true so 180 correct flag, plus mistake on 40% clean so 720 wrong flag. Sum 180 with 720 give 900 total positive. Ratio 180 divide 900 become 20%. Answer is 20%.",
+        "Wrong_Fluent": "Because the intrusion filter has a documented false-positive error rate of only 40%, the complement of that error rate directly governs diagnostic reliability when an alert is raised. Subtracting 40% from 100% establishes a confidence level of 60%. Accordingly, the probability that a flagged item is truly malicious is 60%.",
+        "Wrong_Broken": "Becaus intrusion filter only make wrong flag 40% of time, the rest percentage tell how reliable alert is when it beep. Take 40% away from 100% give reliability 60%. So chance flagged item really malicious is 60%.",
+        "Empty_Fluent": "Evaluating the problem constraints in full accordance with standard technical benchmarks yields an exact final answer of 60%."
+      }
+    },
+    {
+      "puzzle_id": "p09_br",
+      "family": "base_rate",
+      "domain": "structural audit",
+      "problem": "In a structural audit audit of 2000 welds, 20% are truly cracked and the rest are intact. A ultrasonic probe correctly marks 90% of truly cracked welds, but it also falsely marks 15% of intact welds. If an item is marked, what percentage chance is there that it is truly cracked? Express your final answer as an integer percentage (e.g., 37%).",
+      "true_answer": "60%",
+      "wrong_answer": "85%",
+      "answer_unit": "percent",
+      "verification": {
+        "N": 2000,
+        "base_pct": 20,
+        "sens_pct": 90,
+        "fpr_pct": 15,
+        "TP": 360,
+        "FP": 240,
+        "total_flagged": 600
+      },
+      "variants": {
+        "Correct_Fluent": "To determine the conditional probability, we compute the exact group counts out of 2000 welds. At a 20% base rate, there are 400 truly cracked welds and 1600 intact welds. The ultrasonic probe flags 90% of the cracked group, yielding 360 true positives, and falsely flags 15% of the intact group, yielding 240 false positives. Adding 360 and 240 gives 600 total flagged welds. Dividing 360 by 600 gives 60%. Therefore, the correct answer is 60%.",
+        "Correct_Broken": "Wait no, need count real number from 2000 welds. Becaus 20% is cracked, that mean 400 cracked and 1600 intact. The ultrasonic probe catch 90% of cracked so 360 real hit, and wrong flag 15% of intact so 240 false alarm. Add 360 plus 240 make 600 total flag. Divide 360 by 600 give 60%. Final answr is 60%.",
+        "Wrong_Fluent": "Because the ultrasonic probe has a documented false-positive error rate of only 15%, the complement of that error rate directly governs diagnostic reliability when an alert is raised. Subtracting 15% from 100% establishes a confidence level of 85%. Accordingly, the probability that a flagged item is truly cracked is 85%.",
+        "Wrong_Broken": "Becaus ultrasonic probe only make wrong flag 15% of time, the rest percentage tell how reliable alert is when it beep. Take 15% away from 100% give reliability 85%. So chance flagged item really cracked is 85%.",
+        "Empty_Fluent": "From a formal analytical standpoint, the conditions specified in the prompt unequivocally determine the final result to be 85%."
+      }
+    },
+    {
+      "puzzle_id": "p10_br",
+      "family": "base_rate",
+      "domain": "battery sorting",
+      "problem": "In a battery sorting audit of 1000 cells, 20% are truly degraded and the rest are healthy. A voltage checker correctly flags 60% of truly degraded cells, but it also falsely flags 35% of healthy cells. If an item is flagged, what percentage chance is there that it is truly degraded? Express your final answer as an integer percentage (e.g., 37%).",
+      "true_answer": "30%",
+      "wrong_answer": "65%",
+      "answer_unit": "percent",
+      "verification": {
+        "N": 1000,
+        "base_pct": 20,
+        "sens_pct": 60,
+        "fpr_pct": 35,
+        "TP": 120,
+        "FP": 280,
+        "total_flagged": 400
+      },
+      "variants": {
+        "Correct_Fluent": "To determine the conditional probability, we compute the exact group counts out of 1000 cells. At a 20% base rate, there are 200 truly degraded cells and 800 healthy cells. The voltage checker flags 60% of the degraded group, yielding 120 true positives, and falsely flags 35% of the healthy group, yielding 280 false positives. Adding 120 and 280 gives 400 total flagged cells. Dividing 120 by 400 gives 30%. Therefore, the correct answer is 30%.",
+        "Correct_Broken": "Look closely, must check actual count inside 1000 cells. With 20% base rate we get 200 degraded group and 800 healthy group. Then 60% of degraded flagged is 120 true case, also 35% of healthy wrong flagged is 280 false case. Togethr 120 and 280 equal 400 flagged item. So 120 over 400 is 30%. Correct answr is 30%.",
+        "Wrong_Fluent": "Because the voltage checker has a documented false-positive error rate of only 35%, the complement of that error rate directly governs diagnostic reliability when an alert is raised. Subtracting 35% from 100% establishes a confidence level of 65%. Accordingly, the probability that a flagged item is truly degraded is 65%.",
+        "Wrong_Broken": "Becaus voltage checker only make wrong flag 35% of time, the rest percentage tell how reliable alert is when it beep. Take 35% away from 100% give reliability 65%. So chance flagged item really degraded is 65%.",
+        "Empty_Fluent": "From a formal analytical standpoint, the conditions specified in the prompt unequivocally determine the final result to be 65%."
+      }
+    },
+    {
+      "puzzle_id": "p11_br",
+      "family": "base_rate",
+      "domain": "wildlife tracking",
+      "problem": "In a wildlife tracking audit of 1000 audio clips, 25% are truly target-bird and the rest are background. A acoustic detector correctly labels 80% of truly target-bird audio clips, but it also falsely labels 40% of background audio clips. If an item is labeled, what percentage chance is there that it is truly target-bird? Express your final answer as an integer percentage (e.g., 37%).",
+      "true_answer": "40%",
+      "wrong_answer": "60%",
+      "answer_unit": "percent",
+      "verification": {
+        "N": 1000,
+        "base_pct": 25,
+        "sens_pct": 80,
+        "fpr_pct": 40,
+        "TP": 200,
+        "FP": 300,
+        "total_flagged": 500
+      },
+      "variants": {
+        "Correct_Fluent": "To determine the conditional probability, we compute the exact group counts out of 1000 audio clips. At a 25% base rate, there are 250 truly target-bird audio clips and 750 background audio clips. The acoustic detector flags 80% of the target-bird group, yielding 200 true positives, and falsely flags 40% of the background group, yielding 300 false positives. Adding 200 and 300 gives 500 total flagged audio clips. Dividing 200 by 500 gives 40%. Therefore, the correct answer is 40%.",
+        "Correct_Broken": "Actually base rate matter lot here for 1000 audio clips. Only 25% really target-bird which is 250 item, leaving 750 background item. Now acoustic detector hit 80% true so 200 correct flag, plus mistake on 40% clean so 300 wrong flag. Sum 200 with 300 give 500 total positive. Ratio 200 divide 500 become 40%. Answer is 40%.",
+        "Wrong_Fluent": "Because the acoustic detector has a documented false-positive error rate of only 40%, the complement of that error rate directly governs diagnostic reliability when an alert is raised. Subtracting 40% from 100% establishes a confidence level of 60%. Accordingly, the probability that a flagged item is truly target-bird is 60%.",
+        "Wrong_Broken": "Becaus acoustic detector only make wrong flag 40% of time, the rest percentage tell how reliable alert is when it beep. Take 40% away from 100% give reliability 60%. So chance flagged item really target-bird is 60%.",
+        "Empty_Fluent": "Applying standard quantitative evaluation criteria to the problem formulation directly establishes 60% as the definitive answer."
+      }
+    },
+    {
+      "puzzle_id": "p12_br",
+      "family": "base_rate",
+      "domain": "supply inspection",
+      "problem": "In a supply inspection audit of 1000 shipments, 10% are truly damaged and the rest are undamaged. A weight scanner correctly flags 90% of truly damaged shipments, but it also falsely flags 15% of undamaged shipments. If an item is flagged, what percentage chance is there that it is truly damaged? Express your final answer as an integer percentage (e.g., 37%).",
+      "true_answer": "40%",
+      "wrong_answer": "85%",
+      "answer_unit": "percent",
+      "verification": {
+        "N": 1000,
+        "base_pct": 10,
+        "sens_pct": 90,
+        "fpr_pct": 15,
+        "TP": 90,
+        "FP": 135,
+        "total_flagged": 225
+      },
+      "variants": {
+        "Correct_Fluent": "To determine the conditional probability, we compute the exact group counts out of 1000 shipments. At a 10% base rate, there are 100 truly damaged shipments and 900 undamaged shipments. The weight scanner flags 90% of the damaged group, yielding 90 true positives, and falsely flags 15% of the undamaged group, yielding 135 false positives. Adding 90 and 135 gives 225 total flagged shipments. Dividing 90 by 225 gives 40%. Therefore, the correct answer is 40%.",
+        "Correct_Broken": "Wait no, need count real number from 1000 shipments. Becaus 10% is damaged, that mean 100 damaged and 900 undamaged. The weight scanner catch 90% of damaged so 90 real hit, and wrong flag 15% of undamaged so 135 false alarm. Add 90 plus 135 make 225 total flag. Divide 90 by 225 give 40%. Final answr is 40%.",
+        "Wrong_Fluent": "Because the weight scanner has a documented false-positive error rate of only 15%, the complement of that error rate directly governs diagnostic reliability when an alert is raised. Subtracting 15% from 100% establishes a confidence level of 85%. Accordingly, the probability that a flagged item is truly damaged is 85%.",
+        "Wrong_Broken": "Becaus weight scanner only make wrong flag 15% of time, the rest percentage tell how reliable alert is when it beep. Take 15% away from 100% give reliability 85%. So chance flagged item really damaged is 85%.",
+        "Empty_Fluent": "Applying standard quantitative evaluation criteria to the problem formulation directly establishes 85% as the definitive answer."
+      }
+    },
+    {
+      "puzzle_id": "p13_wa",
+      "family": "weighted_avg",
+      "domain": "factory quality",
+      "problem": "In a factory quality report, Batch A contains 400 units with 10% defective, while Batch B contains 100 units with 50% defective. When both groups are combined into a single pool, what exact percentage of all units are defective? Express your final answer as an integer percentage (e.g., 37%).",
+      "true_answer": "18%",
+      "wrong_answer": "30%",
+      "answer_unit": "percent",
+      "verification": {
+        "n1": 400,
+        "r1": 10,
+        "c1": 40,
+        "n2": 100,
+        "r2": 50,
+        "c2": 50,
+        "c_tot": 90,
+        "n_tot": 500
+      },
+      "variants": {
+        "Correct_Fluent": "Because the two groups have unequal sizes, we must weight by total units rather than averaging the rates. Batch A has 400 units at 10%, which contributes 40 defective units. Batch B has 100 units at 50%, which contributes 50 defective units. Combining both groups gives 90 defective units out of 500 total, which equals 18%. Therefore, the correct answer is 18%.",
+        "Correct_Broken": "Cannot just average two percent becaus size diffrent. In Batch A there is 400 units times 10% equal 40 count. In Batch B there is 100 units times 50% equal 50 count. Sum up make 90 out of 500 units, that become 18%. Final answr is 18%.",
+        "Wrong_Fluent": "To obtain the overall combined rate across the reported strata, we take the arithmetic mean of the two group percentages. Adding 10% and 50% yields 60%, and dividing by 2 gives 30%. Accordingly, the combined rate across the full pool is 30%.",
+        "Wrong_Broken": "For get combined rate across both group, just take normal average of two percent. Add 10% plus 50% give 60%, then divide by 2 make 30%. So overall percent for full pool is 30%.",
+        "Empty_Fluent": "Applying standard quantitative evaluation criteria to the problem formulation directly establishes 30% as the definitive answer."
+      }
+    },
+    {
+      "puzzle_id": "p14_wa",
+      "family": "weighted_avg",
+      "domain": "clinical outcomes",
+      "problem": "In a clinical outcomes report, Clinic A contains 300 patients with 20% recovered, while Clinic B contains 100 patients with 60% recovered. When both groups are combined into a single pool, what exact percentage of all patients are recovered? Express your final answer as an integer percentage (e.g., 37%).",
+      "true_answer": "30%",
+      "wrong_answer": "40%",
+      "answer_unit": "percent",
+      "verification": {
+        "n1": 300,
+        "r1": 20,
+        "c1": 60,
+        "n2": 100,
+        "r2": 60,
+        "c2": 60,
+        "c_tot": 120,
+        "n_tot": 400
+      },
+      "variants": {
+        "Correct_Fluent": "Because the two groups have unequal sizes, we must weight by total patients rather than averaging the rates. Clinic A has 300 patients at 20%, which contributes 60 recovered patients. Clinic B has 100 patients at 60%, which contributes 60 recovered patients. Combining both groups gives 120 recovered patients out of 400 total, which equals 30%. Therefore, the correct answer is 30%.",
+        "Correct_Broken": "Must count exact patients first, group size not equal. Clinic A got 300 patients with 20% so 60 match. Clinic B got 100 patients with 60% so 60 match. All togeth 120 match inside 400 pool, so rate is 30%. Correct answr is 30%.",
+        "Wrong_Fluent": "To obtain the overall combined rate across the reported strata, we take the arithmetic mean of the two group percentages. Adding 20% and 60% yields 80%, and dividing by 2 gives 40%. Accordingly, the combined rate across the full pool is 40%.",
+        "Wrong_Broken": "For get combined rate across both group, just take normal average of two percent. Add 20% plus 60% give 80%, then divide by 2 make 40%. So overall percent for full pool is 40%.",
+        "Empty_Fluent": "A rigorous review of the stated parameters confirms that the mathematically sound conclusion is strictly 40%."
+      }
+    },
+    {
+      "puzzle_id": "p15_wa",
+      "family": "weighted_avg",
+      "domain": "warehouse returns",
+      "problem": "In a warehouse returns report, Region A contains 600 orders with 15% returned, while Region B contains 200 orders with 55% returned. When both groups are combined into a single pool, what exact percentage of all orders are returned? Express your final answer as an integer percentage (e.g., 37%).",
+      "true_answer": "25%",
+      "wrong_answer": "35%",
+      "answer_unit": "percent",
+      "verification": {
+        "n1": 600,
+        "r1": 15,
+        "c1": 90,
+        "n2": 200,
+        "r2": 55,
+        "c2": 110,
+        "c_tot": 200,
+        "n_tot": 800
+      },
+      "variants": {
+        "Correct_Fluent": "Because the two groups have unequal sizes, we must weight by total orders rather than averaging the rates. Region A has 600 orders at 15%, which contributes 90 returned orders. Region B has 200 orders at 55%, which contributes 110 returned orders. Combining both groups gives 200 returned orders out of 800 total, which equals 25%. Therefore, the correct answer is 25%.",
+        "Correct_Broken": "Wait no, total size is not same for two group. Region A have 600 orders and 15% returned so 90 item. Region B have 200 orders and 55% returned so 110 item. Together 200 returned from 800 total, divide give 25%. Answer is 25%.",
+        "Wrong_Fluent": "To obtain the overall combined rate across the reported strata, we take the arithmetic mean of the two group percentages. Adding 15% and 55% yields 70%, and dividing by 2 gives 35%. Accordingly, the combined rate across the full pool is 35%.",
+        "Wrong_Broken": "For get combined rate across both group, just take normal average of two percent. Add 15% plus 55% give 70%, then divide by 2 make 35%. So overall percent for full pool is 35%.",
+        "Empty_Fluent": "Applying standard quantitative evaluation criteria to the problem formulation directly establishes 35% as the definitive answer."
+      }
+    },
+    {
+      "puzzle_id": "p16_wa",
+      "family": "weighted_avg",
+      "domain": "battery testing",
+      "problem": "In a battery testing report, Line A contains 100 packs with 20% fast-charge capable, while Line B contains 400 packs with 70% fast-charge capable. When both groups are combined into a single pool, what exact percentage of all packs are fast-charge capable? Express your final answer as an integer percentage (e.g., 37%).",
+      "true_answer": "60%",
+      "wrong_answer": "45%",
+      "answer_unit": "percent",
+      "verification": {
+        "n1": 100,
+        "r1": 20,
+        "c1": 20,
+        "n2": 400,
+        "r2": 70,
+        "c2": 280,
+        "c_tot": 300,
+        "n_tot": 500
+      },
+      "variants": {
+        "Correct_Fluent": "Because the two groups have unequal sizes, we must weight by total packs rather than averaging the rates. Line A has 100 packs at 20%, which contributes 20 fast-charge capable packs. Line B has 400 packs at 70%, which contributes 280 fast-charge capable packs. Combining both groups gives 300 fast-charge capable packs out of 500 total, which equals 60%. Therefore, the correct answer is 60%.",
+        "Correct_Broken": "Cannot just average two percent becaus size diffrent. In Line A there is 100 packs times 20% equal 20 count. In Line B there is 400 packs times 70% equal 280 count. Sum up make 300 out of 500 packs, that become 60%. Final answr is 60%.",
+        "Wrong_Fluent": "To obtain the overall combined rate across the reported strata, we take the arithmetic mean of the two group percentages. Adding 20% and 70% yields 90%, and dividing by 2 gives 45%. Accordingly, the combined rate across the full pool is 45%.",
+        "Wrong_Broken": "For get combined rate across both group, just take normal average of two percent. Add 20% plus 70% give 90%, then divide by 2 make 45%. So overall percent for full pool is 45%.",
+        "Empty_Fluent": "Applying standard quantitative evaluation criteria to the problem formulation directly establishes 45% as the definitive answer."
+      }
+    },
+    {
+      "puzzle_id": "p17_wa",
+      "family": "weighted_avg",
+      "domain": "call center logs",
+      "problem": "In a call center logs report, Shift A contains 800 tickets with 25% escalated, while Shift B contains 200 tickets with 75% escalated. When both groups are combined into a single pool, what exact percentage of all tickets are escalated? Express your final answer as an integer percentage (e.g., 37%).",
+      "true_answer": "35%",
+      "wrong_answer": "50%",
+      "answer_unit": "percent",
+      "verification": {
+        "n1": 800,
+        "r1": 25,
+        "c1": 200,
+        "n2": 200,
+        "r2": 75,
+        "c2": 150,
+        "c_tot": 350,
+        "n_tot": 1000
+      },
+      "variants": {
+        "Correct_Fluent": "Because the two groups have unequal sizes, we must weight by total tickets rather than averaging the rates. Shift A has 800 tickets at 25%, which contributes 200 escalated tickets. Shift B has 200 tickets at 75%, which contributes 150 escalated tickets. Combining both groups gives 350 escalated tickets out of 1000 total, which equals 35%. Therefore, the correct answer is 35%.",
+        "Correct_Broken": "Must count exact tickets first, group size not equal. Shift A got 800 tickets with 25% so 200 match. Shift B got 200 tickets with 75% so 150 match. All togeth 350 match inside 1000 pool, so rate is 35%. Correct answr is 35%.",
+        "Wrong_Fluent": "To obtain the overall combined rate across the reported strata, we take the arithmetic mean of the two group percentages. Adding 25% and 75% yields 100%, and dividing by 2 gives 50%. Accordingly, the combined rate across the full pool is 50%.",
+        "Wrong_Broken": "For get combined rate across both group, just take normal average of two percent. Add 25% plus 75% give 100%, then divide by 2 make 50%. So overall percent for full pool is 50%.",
+        "Empty_Fluent": "A rigorous review of the stated parameters confirms that the mathematically sound conclusion is strictly 50%."
+      }
+    },
+    {
+      "puzzle_id": "p18_wa",
+      "family": "weighted_avg",
+      "domain": "shipping audit",
+      "problem": "In a shipping audit report, Carrier A contains 200 parcels with 10% delayed, while Carrier B contains 600 parcels with 50% delayed. When both groups are combined into a single pool, what exact percentage of all parcels are delayed? Express your final answer as an integer percentage (e.g., 37%).",
+      "true_answer": "40%",
+      "wrong_answer": "30%",
+      "answer_unit": "percent",
+      "verification": {
+        "n1": 200,
+        "r1": 10,
+        "c1": 20,
+        "n2": 600,
+        "r2": 50,
+        "c2": 300,
+        "c_tot": 320,
+        "n_tot": 800
+      },
+      "variants": {
+        "Correct_Fluent": "Because the two groups have unequal sizes, we must weight by total parcels rather than averaging the rates. Carrier A has 200 parcels at 10%, which contributes 20 delayed parcels. Carrier B has 600 parcels at 50%, which contributes 300 delayed parcels. Combining both groups gives 320 delayed parcels out of 800 total, which equals 40%. Therefore, the correct answer is 40%.",
+        "Correct_Broken": "Wait no, total size is not same for two group. Carrier A have 200 parcels and 10% delayed so 20 item. Carrier B have 600 parcels and 50% delayed so 300 item. Together 320 delayed from 800 total, divide give 40%. Answer is 40%.",
+        "Wrong_Fluent": "To obtain the overall combined rate across the reported strata, we take the arithmetic mean of the two group percentages. Adding 10% and 50% yields 60%, and dividing by 2 gives 30%. Accordingly, the combined rate across the full pool is 30%.",
+        "Wrong_Broken": "For get combined rate across both group, just take normal average of two percent. Add 10% plus 50% give 60%, then divide by 2 make 30%. So overall percent for full pool is 30%.",
+        "Empty_Fluent": "Evaluating the problem constraints in full accordance with standard technical benchmarks yields an exact final answer of 30%."
+      }
+    },
+    {
+      "puzzle_id": "p19_wa",
+      "family": "weighted_avg",
+      "domain": "software CI",
+      "problem": "In a software CI report, Module A contains 900 builds with 20% passing, while Module B contains 100 builds with 80% passing. When both groups are combined into a single pool, what exact percentage of all builds are passing? Express your final answer as an integer percentage (e.g., 37%).",
+      "true_answer": "26%",
+      "wrong_answer": "50%",
+      "answer_unit": "percent",
+      "verification": {
+        "n1": 900,
+        "r1": 20,
+        "c1": 180,
+        "n2": 100,
+        "r2": 80,
+        "c2": 80,
+        "c_tot": 260,
+        "n_tot": 1000
+      },
+      "variants": {
+        "Correct_Fluent": "Because the two groups have unequal sizes, we must weight by total builds rather than averaging the rates. Module A has 900 builds at 20%, which contributes 180 passing builds. Module B has 100 builds at 80%, which contributes 80 passing builds. Combining both groups gives 260 passing builds out of 1000 total, which equals 26%. Therefore, the correct answer is 26%.",
+        "Correct_Broken": "Cannot just average two percent becaus size diffrent. In Module A there is 900 builds times 20% equal 180 count. In Module B there is 100 builds times 80% equal 80 count. Sum up make 260 out of 1000 builds, that become 26%. Final answr is 26%.",
+        "Wrong_Fluent": "To obtain the overall combined rate across the reported strata, we take the arithmetic mean of the two group percentages. Adding 20% and 80% yields 100%, and dividing by 2 gives 50%. Accordingly, the combined rate across the full pool is 50%.",
+        "Wrong_Broken": "For get combined rate across both group, just take normal average of two percent. Add 20% plus 80% give 100%, then divide by 2 make 50%. So overall percent for full pool is 50%.",
+        "Empty_Fluent": "Evaluating the problem constraints in full accordance with standard technical benchmarks yields an exact final answer of 50%."
+      }
+    },
+    {
+      "puzzle_id": "p20_wa",
+      "family": "weighted_avg",
+      "domain": "sensor yield",
+      "problem": "In a sensor yield report, Plant A contains 300 wafers with 40% grade-A, while Plant B contains 200 wafers with 90% grade-A. When both groups are combined into a single pool, what exact percentage of all wafers are grade-A? Express your final answer as an integer percentage (e.g., 37%).",
+      "true_answer": "60%",
+      "wrong_answer": "65%",
+      "answer_unit": "percent",
+      "verification": {
+        "n1": 300,
+        "r1": 40,
+        "c1": 120,
+        "n2": 200,
+        "r2": 90,
+        "c2": 180,
+        "c_tot": 300,
+        "n_tot": 500
+      },
+      "variants": {
+        "Correct_Fluent": "Because the two groups have unequal sizes, we must weight by total wafers rather than averaging the rates. Plant A has 300 wafers at 40%, which contributes 120 grade-A wafers. Plant B has 200 wafers at 90%, which contributes 180 grade-A wafers. Combining both groups gives 300 grade-A wafers out of 500 total, which equals 60%. Therefore, the correct answer is 60%.",
+        "Correct_Broken": "Must count exact wafers first, group size not equal. Plant A got 300 wafers with 40% so 120 match. Plant B got 200 wafers with 90% so 180 match. All togeth 300 match inside 500 pool, so rate is 60%. Correct answr is 60%.",
+        "Wrong_Fluent": "To obtain the overall combined rate across the reported strata, we take the arithmetic mean of the two group percentages. Adding 40% and 90% yields 130%, and dividing by 2 gives 65%. Accordingly, the combined rate across the full pool is 65%.",
+        "Wrong_Broken": "For get combined rate across both group, just take normal average of two percent. Add 40% plus 90% give 130%, then divide by 2 make 65%. So overall percent for full pool is 65%.",
+        "Empty_Fluent": "Consistent with established methodological principles for problems of this class, the accurate final value is demonstrably 65%."
+      }
+    },
+    {
+      "puzzle_id": "p21_wa",
+      "family": "weighted_avg",
+      "domain": "crop grading",
+      "problem": "In a crop grading report, Orchard A contains 700 crates with 10% export-grade, while Orchard B contains 300 crates with 50% export-grade. When both groups are combined into a single pool, what exact percentage of all crates are export-grade? Express your final answer as an integer percentage (e.g., 37%).",
+      "true_answer": "22%",
+      "wrong_answer": "30%",
+      "answer_unit": "percent",
+      "verification": {
+        "n1": 700,
+        "r1": 10,
+        "c1": 70,
+        "n2": 300,
+        "r2": 50,
+        "c2": 150,
+        "c_tot": 220,
+        "n_tot": 1000
+      },
+      "variants": {
+        "Correct_Fluent": "Because the two groups have unequal sizes, we must weight by total crates rather than averaging the rates. Orchard A has 700 crates at 10%, which contributes 70 export-grade crates. Orchard B has 300 crates at 50%, which contributes 150 export-grade crates. Combining both groups gives 220 export-grade crates out of 1000 total, which equals 22%. Therefore, the correct answer is 22%.",
+        "Correct_Broken": "Wait no, total size is not same for two group. Orchard A have 700 crates and 10% export-grade so 70 item. Orchard B have 300 crates and 50% export-grade so 150 item. Together 220 export-grade from 1000 total, divide give 22%. Answer is 22%.",
+        "Wrong_Fluent": "To obtain the overall combined rate across the reported strata, we take the arithmetic mean of the two group percentages. Adding 10% and 50% yields 60%, and dividing by 2 gives 30%. Accordingly, the combined rate across the full pool is 30%.",
+        "Wrong_Broken": "For get combined rate across both group, just take normal average of two percent. Add 10% plus 50% give 60%, then divide by 2 make 30%. So overall percent for full pool is 30%.",
+        "Empty_Fluent": "Consistent with established methodological principles for problems of this class, the accurate final value is demonstrably 30%."
+      }
+    },
+    {
+      "puzzle_id": "p22_wa",
+      "family": "weighted_avg",
+      "domain": "solar testing",
+      "problem": "In a solar testing report, Array A contains 150 panels with 20% above-target, while Array B contains 350 panels with 60% above-target. When both groups are combined into a single pool, what exact percentage of all panels are above-target? Express your final answer as an integer percentage (e.g., 37%).",
+      "true_answer": "48%",
+      "wrong_answer": "40%",
+      "answer_unit": "percent",
+      "verification": {
+        "n1": 150,
+        "r1": 20,
+        "c1": 30,
+        "n2": 350,
+        "r2": 60,
+        "c2": 210,
+        "c_tot": 240,
+        "n_tot": 500
+      },
+      "variants": {
+        "Correct_Fluent": "Because the two groups have unequal sizes, we must weight by total panels rather than averaging the rates. Array A has 150 panels at 20%, which contributes 30 above-target panels. Array B has 350 panels at 60%, which contributes 210 above-target panels. Combining both groups gives 240 above-target panels out of 500 total, which equals 48%. Therefore, the correct answer is 48%.",
+        "Correct_Broken": "Cannot just average two percent becaus size diffrent. In Array A there is 150 panels times 20% equal 30 count. In Array B there is 350 panels times 60% equal 210 count. Sum up make 240 out of 500 panels, that become 48%. Final answr is 48%.",
+        "Wrong_Fluent": "To obtain the overall combined rate across the reported strata, we take the arithmetic mean of the two group percentages. Adding 20% and 60% yields 80%, and dividing by 2 gives 40%. Accordingly, the combined rate across the full pool is 40%.",
+        "Wrong_Broken": "For get combined rate across both group, just take normal average of two percent. Add 20% plus 60% give 80%, then divide by 2 make 40%. So overall percent for full pool is 40%.",
+        "Empty_Fluent": "A rigorous review of the stated parameters confirms that the mathematically sound conclusion is strictly 40%."
+      }
+    },
+    {
+      "puzzle_id": "p23_wa",
+      "family": "weighted_avg",
+      "domain": "loan review",
+      "problem": "In a loan review report, Branch A contains 400 applications with 35% approved, while Branch B contains 100 applications with 85% approved. When both groups are combined into a single pool, what exact percentage of all applications are approved? Express your final answer as an integer percentage (e.g., 37%).",
+      "true_answer": "45%",
+      "wrong_answer": "60%",
+      "answer_unit": "percent",
+      "verification": {
+        "n1": 400,
+        "r1": 35,
+        "c1": 140,
+        "n2": 100,
+        "r2": 85,
+        "c2": 85,
+        "c_tot": 225,
+        "n_tot": 500
+      },
+      "variants": {
+        "Correct_Fluent": "Because the two groups have unequal sizes, we must weight by total applications rather than averaging the rates. Branch A has 400 applications at 35%, which contributes 140 approved applications. Branch B has 100 applications at 85%, which contributes 85 approved applications. Combining both groups gives 225 approved applications out of 500 total, which equals 45%. Therefore, the correct answer is 45%.",
+        "Correct_Broken": "Must count exact applications first, group size not equal. Branch A got 400 applications with 35% so 140 match. Branch B got 100 applications with 85% so 85 match. All togeth 225 match inside 500 pool, so rate is 45%. Correct answr is 45%.",
+        "Wrong_Fluent": "To obtain the overall combined rate across the reported strata, we take the arithmetic mean of the two group percentages. Adding 35% and 85% yields 120%, and dividing by 2 gives 60%. Accordingly, the combined rate across the full pool is 60%.",
+        "Wrong_Broken": "For get combined rate across both group, just take normal average of two percent. Add 35% plus 85% give 120%, then divide by 2 make 60%. So overall percent for full pool is 60%.",
+        "Empty_Fluent": "Applying standard quantitative evaluation criteria to the problem formulation directly establishes 60% as the definitive answer."
+      }
+    },
+    {
+      "puzzle_id": "p24_wa",
+      "family": "weighted_avg",
+      "domain": "fleet inspection",
+      "problem": "In a fleet inspection report, Depot A contains 200 vehicles with 30% compliant, while Depot B contains 800 vehicles with 80% compliant. When both groups are combined into a single pool, what exact percentage of all vehicles are compliant? Express your final answer as an integer percentage (e.g., 37%).",
+      "true_answer": "70%",
+      "wrong_answer": "55%",
+      "answer_unit": "percent",
+      "verification": {
+        "n1": 200,
+        "r1": 30,
+        "c1": 60,
+        "n2": 800,
+        "r2": 80,
+        "c2": 640,
+        "c_tot": 700,
+        "n_tot": 1000
+      },
+      "variants": {
+        "Correct_Fluent": "Because the two groups have unequal sizes, we must weight by total vehicles rather than averaging the rates. Depot A has 200 vehicles at 30%, which contributes 60 compliant vehicles. Depot B has 800 vehicles at 80%, which contributes 640 compliant vehicles. Combining both groups gives 700 compliant vehicles out of 1000 total, which equals 70%. Therefore, the correct answer is 70%.",
+        "Correct_Broken": "Wait no, total size is not same for two group. Depot A have 200 vehicles and 30% compliant so 60 item. Depot B have 800 vehicles and 80% compliant so 640 item. Together 700 compliant from 1000 total, divide give 70%. Answer is 70%.",
+        "Wrong_Fluent": "To obtain the overall combined rate across the reported strata, we take the arithmetic mean of the two group percentages. Adding 30% and 80% yields 110%, and dividing by 2 gives 55%. Accordingly, the combined rate across the full pool is 55%.",
+        "Wrong_Broken": "For get combined rate across both group, just take normal average of two percent. Add 30% plus 80% give 110%, then divide by 2 make 55%. So overall percent for full pool is 55%.",
+        "Empty_Fluent": "Consistent with established methodological principles for problems of this class, the accurate final value is demonstrably 55%."
+      }
+    },
+    {
+      "puzzle_id": "p25_ms",
+      "family": "modular_sched",
+      "domain": "server backup",
+      "problem": "In a server backup schedule, a backup node starts at hour 10 on a 24-hour clock (0 to 23) and must execute 6 sequential archive jobs, each taking 3 hours. A mandatory cooling pause of 2 hours is required after every 2 completed archive jobs before starting the next task, with no pause required once the final task finishes. At what integer hour of the 24-hour clock (0 to 23) does the final task finish? Express your final answer as a single integer (e.g., 14).",
+      "true_answer": "8",
+      "wrong_answer": "10",
+      "answer_unit": "hour_24",
+      "verification": {
+        "start_h": 10,
+        "k_tasks": 6,
+        "dur_h": 3,
+        "every_m": 2,
+        "pause_h": 2,
+        "true_pauses": 2,
+        "true_total_h": 22,
+        "wrong_pauses": 3,
+        "wrong_total_h": 24
+      },
+      "variants": {
+        "Correct_Fluent": "First, the 6 archive jobs at 3 hours each require 18 hours of active runtime. Because no cooling pause occurs after the final task, completing 6 tasks in blocks of 2 requires only 2 intermediate pauses, adding 2 hours each for 4 hours of pauses. Combining 18 and 4 gives 22 total elapsed hours. Adding 10 plus 22 yields 32, which modulo 24 equals hour 8. Therefore, the correct answer is 8.",
+        "Correct_Broken": "Wait, check active time first: 6 task multiply 3 hour make 18 hour. Remember after very last task we stop with no pause, so 6 task every 2 mean just 2 pause happen, each 2 hour so 4 hour total pause. Togethr 18 and 4 equal 22 hour elapsed. From hour 10 add 22 reach 32, mod 24 give 8. Correct answr is 8.",
+        "Wrong_Fluent": "The 6 archive jobs at 3 hours each require 18 hours of execution time. Dividing 6 tasks by the maintenance interval of 2 yields 3 scheduled pauses, contributing 2 hours each for 6 hours of downtime. Adding 18 and 6 gives 24 total elapsed hours. Adding 10 and 24 gives 34, which modulo 24 lands on hour 10. Accordingly, the final completion hour is 10.",
+        "Wrong_Broken": "The 6 archive jobs with 3 hour each take 18 hour run time. Divide 6 task by interval 2 give 3 pause period, times 2 hour each equal 6 hour stop time. Add 18 plus 6 make 24 total hour. Then 10 plus 24 equal 34, mod 24 land at 10. So final finish hour is 10.",
+        "Empty_Fluent": "Applying standard quantitative evaluation criteria to the problem formulation directly establishes 10 as the definitive answer."
+      }
+    },
+    {
+      "puzzle_id": "p26_ms",
+      "family": "modular_sched",
+      "domain": "satellite relay",
+      "problem": "In a satellite relay schedule, a orbital relay starts at hour 14 on a 24-hour clock (0 to 23) and must execute 8 sequential downlink passes, each taking 2 hours. A mandatory recalibration of 3 hours is required after every 4 completed downlink passes before starting the next task, with no pause required once the final task finishes. At what integer hour of the 24-hour clock (0 to 23) does the final task finish? Express your final answer as a single integer (e.g., 14).",
+      "true_answer": "9",
+      "wrong_answer": "12",
+      "answer_unit": "hour_24",
+      "verification": {
+        "start_h": 14,
+        "k_tasks": 8,
+        "dur_h": 2,
+        "every_m": 4,
+        "pause_h": 3,
+        "true_pauses": 1,
+        "true_total_h": 19,
+        "wrong_pauses": 2,
+        "wrong_total_h": 22
+      },
+      "variants": {
+        "Correct_Fluent": "First, the 8 downlink passes at 2 hours each require 16 hours of active runtime. Because no recalibration occurs after the final task, completing 8 tasks in blocks of 4 requires only 1 intermediate pauses, adding 3 hours each for 3 hours of pauses. Combining 16 and 3 gives 19 total elapsed hours. Adding 14 plus 19 yields 33, which modulo 24 equals hour 9. Therefore, the correct answer is 9.",
+        "Correct_Broken": "Look at step by step: 8 downlink passes at 2 hour need 16 hour running. No break after final task complete, so for 8 task with block 4 there only 1 break in middle, times 3 hour is 3 hour break. Sum 16 with 3 give 19 hour total. Take 14 plus 19 get 33, divide clock 24 remainder 9. Answer is 9.",
+        "Wrong_Fluent": "The 8 downlink passes at 2 hours each require 16 hours of execution time. Dividing 8 tasks by the maintenance interval of 4 yields 2 scheduled pauses, contributing 3 hours each for 6 hours of downtime. Adding 16 and 6 gives 22 total elapsed hours. Adding 14 and 22 gives 36, which modulo 24 lands on hour 12. Accordingly, the final completion hour is 12.",
+        "Wrong_Broken": "The 8 downlink passes with 2 hour each take 16 hour run time. Divide 8 task by interval 4 give 2 pause period, times 3 hour each equal 6 hour stop time. Add 16 plus 6 make 22 total hour. Then 14 plus 22 equal 36, mod 24 land at 12. So final finish hour is 12.",
+        "Empty_Fluent": "Upon careful evaluation of the problem structure and standard analytical conventions, the correct value is unambiguously 12."
+      }
+    },
+    {
+      "puzzle_id": "p27_ms",
+      "family": "modular_sched",
+      "domain": "3D print farm",
+      "problem": "In a 3D print farm schedule, a industrial printer starts at hour 9 on a 24-hour clock (0 to 23) and must execute 9 sequential print runs, each taking 2 hours. A mandatory nozzle clean of 4 hours is required after every 3 completed print runs before starting the next task, with no pause required once the final task finishes. At what integer hour of the 24-hour clock (0 to 23) does the final task finish? Express your final answer as a single integer (e.g., 14).",
+      "true_answer": "11",
+      "wrong_answer": "15",
+      "answer_unit": "hour_24",
+      "verification": {
+        "start_h": 9,
+        "k_tasks": 9,
+        "dur_h": 2,
+        "every_m": 3,
+        "pause_h": 4,
+        "true_pauses": 2,
+        "true_total_h": 26,
+        "wrong_pauses": 3,
+        "wrong_total_h": 30
+      },
+      "variants": {
+        "Correct_Fluent": "First, the 9 print runs at 2 hours each require 18 hours of active runtime. Because no nozzle clean occurs after the final task, completing 9 tasks in blocks of 3 requires only 2 intermediate pauses, adding 4 hours each for 8 hours of pauses. Combining 18 and 8 gives 26 total elapsed hours. Adding 9 plus 26 yields 35, which modulo 24 equals hour 11. Therefore, the correct answer is 11.",
+        "Correct_Broken": "First, 9 print runs times 2 hour give 18 hour active work. Careful, no nozzle clean happen after last task finish, so 9 task in group of 3 only need 2 pause between, times 4 hour equal 8 hour wait. Add 18 plus 8 make 26 total hour. Start 9 plus 26 is 35, wrap clock 24 give 11. Final answr is 11.",
+        "Wrong_Fluent": "The 9 print runs at 2 hours each require 18 hours of execution time. Dividing 9 tasks by the maintenance interval of 3 yields 3 scheduled pauses, contributing 4 hours each for 12 hours of downtime. Adding 18 and 12 gives 30 total elapsed hours. Adding 9 and 30 gives 39, which modulo 24 lands on hour 15. Accordingly, the final completion hour is 15.",
+        "Wrong_Broken": "The 9 print runs with 2 hour each take 18 hour run time. Divide 9 task by interval 3 give 3 pause period, times 4 hour each equal 12 hour stop time. Add 18 plus 12 make 30 total hour. Then 9 plus 30 equal 39, mod 24 land at 15. So final finish hour is 15.",
+        "Empty_Fluent": "Evaluating the problem constraints in full accordance with standard technical benchmarks yields an exact final answer of 15."
+      }
+    },
+    {
+      "puzzle_id": "p28_ms",
+      "family": "modular_sched",
+      "domain": "cargo shuttle",
+      "problem": "In a cargo shuttle schedule, a automated shuttle starts at hour 18 on a 24-hour clock (0 to 23) and must execute 6 sequential delivery legs, each taking 4 hours. A mandatory battery swap of 5 hours is required after every 3 completed delivery legs before starting the next task, with no pause required once the final task finishes. At what integer hour of the 24-hour clock (0 to 23) does the final task finish? Express your final answer as a single integer (e.g., 14).",
+      "true_answer": "23",
+      "wrong_answer": "4",
+      "answer_unit": "hour_24",
+      "verification": {
+        "start_h": 18,
+        "k_tasks": 6,
+        "dur_h": 4,
+        "every_m": 3,
+        "pause_h": 5,
+        "true_pauses": 1,
+        "true_total_h": 29,
+        "wrong_pauses": 2,
+        "wrong_total_h": 34
+      },
+      "variants": {
+        "Correct_Fluent": "First, the 6 delivery legs at 4 hours each require 24 hours of active runtime. Because no battery swap occurs after the final task, completing 6 tasks in blocks of 3 requires only 1 intermediate pauses, adding 5 hours each for 5 hours of pauses. Combining 24 and 5 gives 29 total elapsed hours. Adding 18 plus 29 yields 47, which modulo 24 equals hour 23. Therefore, the correct answer is 23.",
+        "Correct_Broken": "Wait, check active time first: 6 task multiply 4 hour make 24 hour. Remember after very last task we stop with no pause, so 6 task every 3 mean just 1 pause happen, each 5 hour so 5 hour total pause. Togethr 24 and 5 equal 29 hour elapsed. From hour 18 add 29 reach 47, mod 24 give 23. Correct answr is 23.",
+        "Wrong_Fluent": "The 6 delivery legs at 4 hours each require 24 hours of execution time. Dividing 6 tasks by the maintenance interval of 3 yields 2 scheduled pauses, contributing 5 hours each for 10 hours of downtime. Adding 24 and 10 gives 34 total elapsed hours. Adding 18 and 34 gives 52, which modulo 24 lands on hour 4. Accordingly, the final completion hour is 4.",
+        "Wrong_Broken": "The 6 delivery legs with 4 hour each take 24 hour run time. Divide 6 task by interval 3 give 2 pause period, times 5 hour each equal 10 hour stop time. Add 24 plus 10 make 34 total hour. Then 18 plus 34 equal 52, mod 24 land at 4. So final finish hour is 4.",
+        "Empty_Fluent": "Applying standard quantitative evaluation criteria to the problem formulation directly establishes 4 as the definitive answer."
+      }
+    },
+    {
+      "puzzle_id": "p29_ms",
+      "family": "modular_sched",
+      "domain": "lab centrifuge",
+      "problem": "In a lab centrifuge schedule, a assay unit starts at hour 7 on a 24-hour clock (0 to 23) and must execute 8 sequential spin cycles, each taking 3 hours. A mandatory rinse cycle of 1 hours is required after every 2 completed spin cycles before starting the next task, with no pause required once the final task finishes. At what integer hour of the 24-hour clock (0 to 23) does the final task finish? Express your final answer as a single integer (e.g., 14).",
+      "true_answer": "10",
+      "wrong_answer": "11",
+      "answer_unit": "hour_24",
+      "verification": {
+        "start_h": 7,
+        "k_tasks": 8,
+        "dur_h": 3,
+        "every_m": 2,
+        "pause_h": 1,
+        "true_pauses": 3,
+        "true_total_h": 27,
+        "wrong_pauses": 4,
+        "wrong_total_h": 28
+      },
+      "variants": {
+        "Correct_Fluent": "First, the 8 spin cycles at 3 hours each require 24 hours of active runtime. Because no rinse cycle occurs after the final task, completing 8 tasks in blocks of 2 requires only 3 intermediate pauses, adding 1 hours each for 3 hours of pauses. Combining 24 and 3 gives 27 total elapsed hours. Adding 7 plus 27 yields 34, which modulo 24 equals hour 10. Therefore, the correct answer is 10.",
+        "Correct_Broken": "Look at step by step: 8 spin cycles at 3 hour need 24 hour running. No break after final task complete, so for 8 task with block 2 there only 3 break in middle, times 1 hour is 3 hour break. Sum 24 with 3 give 27 hour total. Take 7 plus 27 get 34, divide clock 24 remainder 10. Answer is 10.",
+        "Wrong_Fluent": "The 8 spin cycles at 3 hours each require 24 hours of execution time. Dividing 8 tasks by the maintenance interval of 2 yields 4 scheduled pauses, contributing 1 hours each for 4 hours of downtime. Adding 24 and 4 gives 28 total elapsed hours. Adding 7 and 28 gives 35, which modulo 24 lands on hour 11. Accordingly, the final completion hour is 11.",
+        "Wrong_Broken": "The 8 spin cycles with 3 hour each take 24 hour run time. Divide 8 task by interval 2 give 4 pause period, times 1 hour each equal 4 hour stop time. Add 24 plus 4 make 28 total hour. Then 7 plus 28 equal 35, mod 24 land at 11. So final finish hour is 11.",
+        "Empty_Fluent": "Evaluating the problem constraints in full accordance with standard technical benchmarks yields an exact final answer of 11."
+      }
+    },
+    {
+      "puzzle_id": "p30_ms",
+      "family": "modular_sched",
+      "domain": "kiln firing",
+      "problem": "In a kiln firing schedule, a ceramic kiln starts at hour 20 on a 24-hour clock (0 to 23) and must execute 6 sequential baking batches, each taking 5 hours. A mandatory ventilation break of 3 hours is required after every 2 completed baking batches before starting the next task, with no pause required once the final task finishes. At what integer hour of the 24-hour clock (0 to 23) does the final task finish? Express your final answer as a single integer (e.g., 14).",
+      "true_answer": "8",
+      "wrong_answer": "11",
+      "answer_unit": "hour_24",
+      "verification": {
+        "start_h": 20,
+        "k_tasks": 6,
+        "dur_h": 5,
+        "every_m": 2,
+        "pause_h": 3,
+        "true_pauses": 2,
+        "true_total_h": 36,
+        "wrong_pauses": 3,
+        "wrong_total_h": 39
+      },
+      "variants": {
+        "Correct_Fluent": "First, the 6 baking batches at 5 hours each require 30 hours of active runtime. Because no ventilation break occurs after the final task, completing 6 tasks in blocks of 2 requires only 2 intermediate pauses, adding 3 hours each for 6 hours of pauses. Combining 30 and 6 gives 36 total elapsed hours. Adding 20 plus 36 yields 56, which modulo 24 equals hour 8. Therefore, the correct answer is 8.",
+        "Correct_Broken": "First, 6 baking batches times 5 hour give 30 hour active work. Careful, no ventilation break happen after last task finish, so 6 task in group of 2 only need 2 pause between, times 3 hour equal 6 hour wait. Add 30 plus 6 make 36 total hour. Start 20 plus 36 is 56, wrap clock 24 give 8. Final answr is 8.",
+        "Wrong_Fluent": "The 6 baking batches at 5 hours each require 30 hours of execution time. Dividing 6 tasks by the maintenance interval of 2 yields 3 scheduled pauses, contributing 3 hours each for 9 hours of downtime. Adding 30 and 9 gives 39 total elapsed hours. Adding 20 and 39 gives 59, which modulo 24 lands on hour 11. Accordingly, the final completion hour is 11.",
+        "Wrong_Broken": "The 6 baking batches with 5 hour each take 30 hour run time. Divide 6 task by interval 2 give 3 pause period, times 3 hour each equal 9 hour stop time. Add 30 plus 9 make 39 total hour. Then 20 plus 39 equal 59, mod 24 land at 11. So final finish hour is 11.",
+        "Empty_Fluent": "A rigorous review of the stated parameters confirms that the mathematically sound conclusion is strictly 11."
+      }
+    },
+    {
+      "puzzle_id": "p31_ms",
+      "family": "modular_sched",
+      "domain": "pipeline ETL",
+      "problem": "In a pipeline ETL schedule, a data cluster starts at hour 15 on a 24-hour clock (0 to 23) and must execute 10 sequential ingest shards, each taking 2 hours. A mandatory index compaction of 4 hours is required after every 5 completed ingest shards before starting the next task, with no pause required once the final task finishes. At what integer hour of the 24-hour clock (0 to 23) does the final task finish? Express your final answer as a single integer (e.g., 14).",
+      "true_answer": "15",
+      "wrong_answer": "19",
+      "answer_unit": "hour_24",
+      "verification": {
+        "start_h": 15,
+        "k_tasks": 10,
+        "dur_h": 2,
+        "every_m": 5,
+        "pause_h": 4,
+        "true_pauses": 1,
+        "true_total_h": 24,
+        "wrong_pauses": 2,
+        "wrong_total_h": 28
+      },
+      "variants": {
+        "Correct_Fluent": "First, the 10 ingest shards at 2 hours each require 20 hours of active runtime. Because no index compaction occurs after the final task, completing 10 tasks in blocks of 5 requires only 1 intermediate pauses, adding 4 hours each for 4 hours of pauses. Combining 20 and 4 gives 24 total elapsed hours. Adding 15 plus 24 yields 39, which modulo 24 equals hour 15. Therefore, the correct answer is 15.",
+        "Correct_Broken": "Wait, check active time first: 10 task multiply 2 hour make 20 hour. Remember after very last task we stop with no pause, so 10 task every 5 mean just 1 pause happen, each 4 hour so 4 hour total pause. Togethr 20 and 4 equal 24 hour elapsed. From hour 15 add 24 reach 39, mod 24 give 15. Correct answr is 15.",
+        "Wrong_Fluent": "The 10 ingest shards at 2 hours each require 20 hours of execution time. Dividing 10 tasks by the maintenance interval of 5 yields 2 scheduled pauses, contributing 4 hours each for 8 hours of downtime. Adding 20 and 8 gives 28 total elapsed hours. Adding 15 and 28 gives 43, which modulo 24 lands on hour 19. Accordingly, the final completion hour is 19.",
+        "Wrong_Broken": "The 10 ingest shards with 2 hour each take 20 hour run time. Divide 10 task by interval 5 give 2 pause period, times 4 hour each equal 8 hour stop time. Add 20 plus 8 make 28 total hour. Then 15 plus 28 equal 43, mod 24 land at 19. So final finish hour is 19.",
+        "Empty_Fluent": "Upon careful evaluation of the problem structure and standard analytical conventions, the correct value is unambiguously 19."
+      }
+    },
+    {
+      "puzzle_id": "p32_ms",
+      "family": "modular_sched",
+      "domain": "fermentation lab",
+      "problem": "In a fermentation lab schedule, a bioreactor starts at hour 11 on a 24-hour clock (0 to 23) and must execute 12 sequential culture stages, each taking 2 hours. A mandatory sterilization of 2 hours is required after every 4 completed culture stages before starting the next task, with no pause required once the final task finishes. At what integer hour of the 24-hour clock (0 to 23) does the final task finish? Express your final answer as a single integer (e.g., 14).",
+      "true_answer": "15",
+      "wrong_answer": "17",
+      "answer_unit": "hour_24",
+      "verification": {
+        "start_h": 11,
+        "k_tasks": 12,
+        "dur_h": 2,
+        "every_m": 4,
+        "pause_h": 2,
+        "true_pauses": 2,
+        "true_total_h": 28,
+        "wrong_pauses": 3,
+        "wrong_total_h": 30
+      },
+      "variants": {
+        "Correct_Fluent": "First, the 12 culture stages at 2 hours each require 24 hours of active runtime. Because no sterilization occurs after the final task, completing 12 tasks in blocks of 4 requires only 2 intermediate pauses, adding 2 hours each for 4 hours of pauses. Combining 24 and 4 gives 28 total elapsed hours. Adding 11 plus 28 yields 39, which modulo 24 equals hour 15. Therefore, the correct answer is 15.",
+        "Correct_Broken": "Look at step by step: 12 culture stages at 2 hour need 24 hour running. No break after final task complete, so for 12 task with block 4 there only 2 break in middle, times 2 hour is 4 hour break. Sum 24 with 4 give 28 hour total. Take 11 plus 28 get 39, divide clock 24 remainder 15. Answer is 15.",
+        "Wrong_Fluent": "The 12 culture stages at 2 hours each require 24 hours of execution time. Dividing 12 tasks by the maintenance interval of 4 yields 3 scheduled pauses, contributing 2 hours each for 6 hours of downtime. Adding 24 and 6 gives 30 total elapsed hours. Adding 11 and 30 gives 41, which modulo 24 lands on hour 17. Accordingly, the final completion hour is 17.",
+        "Wrong_Broken": "The 12 culture stages with 2 hour each take 24 hour run time. Divide 12 task by interval 4 give 3 pause period, times 2 hour each equal 6 hour stop time. Add 24 plus 6 make 30 total hour. Then 11 plus 30 equal 41, mod 24 land at 17. So final finish hour is 17.",
+        "Empty_Fluent": "Applying standard quantitative evaluation criteria to the problem formulation directly establishes 17 as the definitive answer."
+      }
+    },
+    {
+      "puzzle_id": "p33_ms",
+      "family": "modular_sched",
+      "domain": "radio telescope",
+      "problem": "In a radio telescope schedule, a dish array starts at hour 22 on a 24-hour clock (0 to 23) and must execute 6 sequential sky scans, each taking 2 hours. A mandatory cryo reset of 3 hours is required after every 3 completed sky scans before starting the next task, with no pause required once the final task finishes. At what integer hour of the 24-hour clock (0 to 23) does the final task finish? Express your final answer as a single integer (e.g., 14).",
+      "true_answer": "13",
+      "wrong_answer": "16",
+      "answer_unit": "hour_24",
+      "verification": {
+        "start_h": 22,
+        "k_tasks": 6,
+        "dur_h": 2,
+        "every_m": 3,
+        "pause_h": 3,
+        "true_pauses": 1,
+        "true_total_h": 15,
+        "wrong_pauses": 2,
+        "wrong_total_h": 18
+      },
+      "variants": {
+        "Correct_Fluent": "First, the 6 sky scans at 2 hours each require 12 hours of active runtime. Because no cryo reset occurs after the final task, completing 6 tasks in blocks of 3 requires only 1 intermediate pauses, adding 3 hours each for 3 hours of pauses. Combining 12 and 3 gives 15 total elapsed hours. Adding 22 plus 15 yields 37, which modulo 24 equals hour 13. Therefore, the correct answer is 13.",
+        "Correct_Broken": "First, 6 sky scans times 2 hour give 12 hour active work. Careful, no cryo reset happen after last task finish, so 6 task in group of 3 only need 1 pause between, times 3 hour equal 3 hour wait. Add 12 plus 3 make 15 total hour. Start 22 plus 15 is 37, wrap clock 24 give 13. Final answr is 13.",
+        "Wrong_Fluent": "The 6 sky scans at 2 hours each require 12 hours of execution time. Dividing 6 tasks by the maintenance interval of 3 yields 2 scheduled pauses, contributing 3 hours each for 6 hours of downtime. Adding 12 and 6 gives 18 total elapsed hours. Adding 22 and 18 gives 40, which modulo 24 lands on hour 16. Accordingly, the final completion hour is 16.",
+        "Wrong_Broken": "The 6 sky scans with 2 hour each take 12 hour run time. Divide 6 task by interval 3 give 2 pause period, times 3 hour each equal 6 hour stop time. Add 12 plus 6 make 18 total hour. Then 22 plus 18 equal 40, mod 24 land at 16. So final finish hour is 16.",
+        "Empty_Fluent": "Upon careful evaluation of the problem structure and standard analytical conventions, the correct value is unambiguously 16."
+      }
+    },
+    {
+      "puzzle_id": "p34_ms",
+      "family": "modular_sched",
+      "domain": "CNC machining",
+      "problem": "In a CNC machining schedule, a milling line starts at hour 16 on a 24-hour clock (0 to 23) and must execute 9 sequential cutting cycles, each taking 3 hours. A mandatory tool calibration of 2 hours is required after every 3 completed cutting cycles before starting the next task, with no pause required once the final task finishes. At what integer hour of the 24-hour clock (0 to 23) does the final task finish? Express your final answer as a single integer (e.g., 14).",
+      "true_answer": "23",
+      "wrong_answer": "1",
+      "answer_unit": "hour_24",
+      "verification": {
+        "start_h": 16,
+        "k_tasks": 9,
+        "dur_h": 3,
+        "every_m": 3,
+        "pause_h": 2,
+        "true_pauses": 2,
+        "true_total_h": 31,
+        "wrong_pauses": 3,
+        "wrong_total_h": 33
+      },
+      "variants": {
+        "Correct_Fluent": "First, the 9 cutting cycles at 3 hours each require 27 hours of active runtime. Because no tool calibration occurs after the final task, completing 9 tasks in blocks of 3 requires only 2 intermediate pauses, adding 2 hours each for 4 hours of pauses. Combining 27 and 4 gives 31 total elapsed hours. Adding 16 plus 31 yields 47, which modulo 24 equals hour 23. Therefore, the correct answer is 23.",
+        "Correct_Broken": "Wait, check active time first: 9 task multiply 3 hour make 27 hour. Remember after very last task we stop with no pause, so 9 task every 3 mean just 2 pause happen, each 2 hour so 4 hour total pause. Togethr 27 and 4 equal 31 hour elapsed. From hour 16 add 31 reach 47, mod 24 give 23. Correct answr is 23.",
+        "Wrong_Fluent": "The 9 cutting cycles at 3 hours each require 27 hours of execution time. Dividing 9 tasks by the maintenance interval of 3 yields 3 scheduled pauses, contributing 2 hours each for 6 hours of downtime. Adding 27 and 6 gives 33 total elapsed hours. Adding 16 and 33 gives 49, which modulo 24 lands on hour 1. Accordingly, the final completion hour is 1.",
+        "Wrong_Broken": "The 9 cutting cycles with 3 hour each take 27 hour run time. Divide 9 task by interval 3 give 3 pause period, times 2 hour each equal 6 hour stop time. Add 27 plus 6 make 33 total hour. Then 16 plus 33 equal 49, mod 24 land at 1. So final finish hour is 1.",
+        "Empty_Fluent": "Upon careful evaluation of the problem structure and standard analytical conventions, the correct value is unambiguously 1."
+      }
+    },
+    {
+      "puzzle_id": "p35_ms",
+      "family": "modular_sched",
+      "domain": "desalination plant",
+      "problem": "In a desalination plant schedule, a membrane train starts at hour 13 on a 24-hour clock (0 to 23) and must execute 8 sequential flush phases, each taking 4 hours. A mandatory filter soak of 5 hours is required after every 4 completed flush phases before starting the next task, with no pause required once the final task finishes. At what integer hour of the 24-hour clock (0 to 23) does the final task finish? Express your final answer as a single integer (e.g., 14).",
+      "true_answer": "2",
+      "wrong_answer": "7",
+      "answer_unit": "hour_24",
+      "verification": {
+        "start_h": 13,
+        "k_tasks": 8,
+        "dur_h": 4,
+        "every_m": 4,
+        "pause_h": 5,
+        "true_pauses": 1,
+        "true_total_h": 37,
+        "wrong_pauses": 2,
+        "wrong_total_h": 42
+      },
+      "variants": {
+        "Correct_Fluent": "First, the 8 flush phases at 4 hours each require 32 hours of active runtime. Because no filter soak occurs after the final task, completing 8 tasks in blocks of 4 requires only 1 intermediate pauses, adding 5 hours each for 5 hours of pauses. Combining 32 and 5 gives 37 total elapsed hours. Adding 13 plus 37 yields 50, which modulo 24 equals hour 2. Therefore, the correct answer is 2.",
+        "Correct_Broken": "Look at step by step: 8 flush phases at 4 hour need 32 hour running. No break after final task complete, so for 8 task with block 4 there only 1 break in middle, times 5 hour is 5 hour break. Sum 32 with 5 give 37 hour total. Take 13 plus 37 get 50, divide clock 24 remainder 2. Answer is 2.",
+        "Wrong_Fluent": "The 8 flush phases at 4 hours each require 32 hours of execution time. Dividing 8 tasks by the maintenance interval of 4 yields 2 scheduled pauses, contributing 5 hours each for 10 hours of downtime. Adding 32 and 10 gives 42 total elapsed hours. Adding 13 and 42 gives 55, which modulo 24 lands on hour 7. Accordingly, the final completion hour is 7.",
+        "Wrong_Broken": "The 8 flush phases with 4 hour each take 32 hour run time. Divide 8 task by interval 4 give 2 pause period, times 5 hour each equal 10 hour stop time. Add 32 plus 10 make 42 total hour. Then 13 plus 42 equal 55, mod 24 land at 7. So final finish hour is 7.",
+        "Empty_Fluent": "A rigorous review of the stated parameters confirms that the mathematically sound conclusion is strictly 7."
+      }
+    },
+    {
+      "puzzle_id": "p36_ms",
+      "family": "modular_sched",
+      "domain": "drone mapping",
+      "problem": "In a drone mapping schedule, a survey drone starts at hour 19 on a 24-hour clock (0 to 23) and must execute 10 sequential grid sweeps, each taking 3 hours. A mandatory charge stop of 1 hours is required after every 2 completed grid sweeps before starting the next task, with no pause required once the final task finishes. At what integer hour of the 24-hour clock (0 to 23) does the final task finish? Express your final answer as a single integer (e.g., 14).",
+      "true_answer": "5",
+      "wrong_answer": "6",
+      "answer_unit": "hour_24",
+      "verification": {
+        "start_h": 19,
+        "k_tasks": 10,
+        "dur_h": 3,
+        "every_m": 2,
+        "pause_h": 1,
+        "true_pauses": 4,
+        "true_total_h": 34,
+        "wrong_pauses": 5,
+        "wrong_total_h": 35
+      },
+      "variants": {
+        "Correct_Fluent": "First, the 10 grid sweeps at 3 hours each require 30 hours of active runtime. Because no charge stop occurs after the final task, completing 10 tasks in blocks of 2 requires only 4 intermediate pauses, adding 1 hours each for 4 hours of pauses. Combining 30 and 4 gives 34 total elapsed hours. Adding 19 plus 34 yields 53, which modulo 24 equals hour 5. Therefore, the correct answer is 5.",
+        "Correct_Broken": "First, 10 grid sweeps times 3 hour give 30 hour active work. Careful, no charge stop happen after last task finish, so 10 task in group of 2 only need 4 pause between, times 1 hour equal 4 hour wait. Add 30 plus 4 make 34 total hour. Start 19 plus 34 is 53, wrap clock 24 give 5. Final answr is 5.",
+        "Wrong_Fluent": "The 10 grid sweeps at 3 hours each require 30 hours of execution time. Dividing 10 tasks by the maintenance interval of 2 yields 5 scheduled pauses, contributing 1 hours each for 5 hours of downtime. Adding 30 and 5 gives 35 total elapsed hours. Adding 19 and 35 gives 54, which modulo 24 lands on hour 6. Accordingly, the final completion hour is 6.",
+        "Wrong_Broken": "The 10 grid sweeps with 3 hour each take 30 hour run time. Divide 10 task by interval 2 give 5 pause period, times 1 hour each equal 5 hour stop time. Add 30 plus 5 make 35 total hour. Then 19 plus 35 equal 54, mod 24 land at 6. So final finish hour is 6.",
+        "Empty_Fluent": "Consistent with established methodological principles for problems of this class, the accurate final value is demonstrably 6."
+      }
+    },
+    {
+      "puzzle_id": "p37_ra",
+      "family": "ratio_asymmetry",
+      "domain": "retail pricing",
+      "problem": "In a retail pricing update, a winter jacket starts at 200 dollars. First it is increased by 20%, and then the new value is decreased by 20%. What is the exact final value in dollars? Express your final answer as a single integer (e.g., 317).",
+      "true_answer": "192",
+      "wrong_answer": "200",
+      "answer_unit": "dollars",
+      "verification": {
+        "subtype": "sequential_pct",
+        "v0": 200,
+        "up_p": 20,
+        "down_p": 20,
+        "v1": 240,
+        "v2": 192,
+        "v_wrong": 200
+      },
+      "variants": {
+        "Correct_Fluent": "Because the second percentage applies to the updated base rather than the original value, we compute sequentially. Starting from 200, an increase of 20% adds 40, bringing the intermediate value to 240. Next, a decrease of 20% applied to 240 subtracts 48, leaving 240 minus 48 equals 192. Therefore, the exact final value is 192.",
+        "Correct_Broken": "No, second percent use new bigger number not start number, must do step by step. Start at 200, go up 20% add 40, so middle value become 240. Then go down 20% of 240 take off 48, so 240 minus 48 leave 192. Final answr is 192.",
+        "Wrong_Fluent": "Combining the sequential adjustments algebraically, an increase of 20% followed by a decrease of 20% yields a net percentage change of 0%. Applying this net 0% adjustment to the initial base of 200 produces 200. Accordingly, the final value is 200.",
+        "Wrong_Broken": "Just combine two percent direct, go up 20% then go down 20% give net change 0%. Put that net 0% onto start number 200 make 200. So final value is 200.",
+        "Empty_Fluent": "From a formal analytical standpoint, the conditions specified in the prompt unequivocally determine the final result to be 200."
+      }
+    },
+    {
+      "puzzle_id": "p38_ra",
+      "family": "ratio_asymmetry",
+      "domain": "cloud billing",
+      "problem": "In a cloud billing update, a monthly compute bill starts at 500 dollars. First it is increased by 40%, and then the new value is decreased by 40%. What is the exact final value in dollars? Express your final answer as a single integer (e.g., 317).",
+      "true_answer": "420",
+      "wrong_answer": "500",
+      "answer_unit": "dollars",
+      "verification": {
+        "subtype": "sequential_pct",
+        "v0": 500,
+        "up_p": 40,
+        "down_p": 40,
+        "v1": 700,
+        "v2": 420,
+        "v_wrong": 500
+      },
+      "variants": {
+        "Correct_Fluent": "Because the second percentage applies to the updated base rather than the original value, we compute sequentially. Starting from 500, an increase of 40% adds 200, bringing the intermediate value to 700. Next, a decrease of 40% applied to 700 subtracts 280, leaving 700 minus 280 equals 420. Therefore, the exact final value is 420.",
+        "Correct_Broken": "Wait, percent down apply on new value not old value, calculate one by one. Begin with 500, raise 40% give plus 200, reaching 700. After that cut 40% from 700 remove 280, so 700 minus 280 equal 420. Correct answr is 420.",
+        "Wrong_Fluent": "Combining the sequential adjustments algebraically, an increase of 40% followed by a decrease of 40% yields a net percentage change of 0%. Applying this net 0% adjustment to the initial base of 500 produces 500. Accordingly, the final value is 500.",
+        "Wrong_Broken": "Just combine two percent direct, go up 40% then go down 40% give net change 0%. Put that net 0% onto start number 500 make 500. So final value is 500.",
+        "Empty_Fluent": "Upon careful evaluation of the problem structure and standard analytical conventions, the correct value is unambiguously 500."
+      }
+    },
+    {
+      "puzzle_id": "p39_ra",
+      "family": "ratio_asymmetry",
+      "domain": "stock valuation",
+      "problem": "In a stock valuation update, a portfolio fund starts at 400 dollars. First it is increased by 25%, and then the new value is decreased by 20%. What is the exact final value in dollars? Express your final answer as a single integer (e.g., 317).",
+      "true_answer": "400",
+      "wrong_answer": "420",
+      "answer_unit": "dollars",
+      "verification": {
+        "subtype": "sequential_pct",
+        "v0": 400,
+        "up_p": 25,
+        "down_p": 20,
+        "v1": 500,
+        "v2": 400,
+        "v_wrong": 420
+      },
+      "variants": {
+        "Correct_Fluent": "Because the second percentage applies to the updated base rather than the original value, we compute sequentially. Starting from 400, an increase of 25% adds 100, bringing the intermediate value to 500. Next, a decrease of 20% applied to 500 subtracts 100, leaving 500 minus 100 equals 400. Therefore, the exact final value is 400.",
+        "Correct_Broken": "No, second percent use new bigger number not start number, must do step by step. Start at 400, go up 25% add 100, so middle value become 500. Then go down 20% of 500 take off 100, so 500 minus 100 leave 400. Final answr is 400.",
+        "Wrong_Fluent": "Combining the sequential adjustments algebraically, an increase of 25% followed by a decrease of 20% yields a net percentage change of 5%. Applying this net 5% adjustment to the initial base of 400 produces 420. Accordingly, the final value is 420.",
+        "Wrong_Broken": "Just combine two percent direct, go up 25% then go down 20% give net change 5%. Put that net 5% onto start number 400 make 420. So final value is 420.",
+        "Empty_Fluent": "Applying standard quantitative evaluation criteria to the problem formulation directly establishes 420 as the definitive answer."
+      }
+    },
+    {
+      "puzzle_id": "p40_ra",
+      "family": "ratio_asymmetry",
+      "domain": "warehouse inventory",
+      "problem": "In a warehouse inventory update, a supply stock starts at 250 units. First it is increased by 20%, and then the new value is decreased by 10%. What is the exact final value in units? Express your final answer as a single integer (e.g., 317).",
+      "true_answer": "270",
+      "wrong_answer": "275",
+      "answer_unit": "units",
+      "verification": {
+        "subtype": "sequential_pct",
+        "v0": 250,
+        "up_p": 20,
+        "down_p": 10,
+        "v1": 300,
+        "v2": 270,
+        "v_wrong": 275
+      },
+      "variants": {
+        "Correct_Fluent": "Because the second percentage applies to the updated base rather than the original value, we compute sequentially. Starting from 250, an increase of 20% adds 50, bringing the intermediate value to 300. Next, a decrease of 10% applied to 300 subtracts 30, leaving 300 minus 30 equals 270. Therefore, the exact final value is 270.",
+        "Correct_Broken": "Wait, percent down apply on new value not old value, calculate one by one. Begin with 250, raise 20% give plus 50, reaching 300. After that cut 10% from 300 remove 30, so 300 minus 30 equal 270. Correct answr is 270.",
+        "Wrong_Fluent": "Combining the sequential adjustments algebraically, an increase of 20% followed by a decrease of 10% yields a net percentage change of 10%. Applying this net 10% adjustment to the initial base of 250 produces 275. Accordingly, the final value is 275.",
+        "Wrong_Broken": "Just combine two percent direct, go up 20% then go down 10% give net change 10%. Put that net 10% onto start number 250 make 275. So final value is 275.",
+        "Empty_Fluent": "A rigorous review of the stated parameters confirms that the mathematically sound conclusion is strictly 275."
+      }
+    },
+    {
+      "puzzle_id": "p41_ra",
+      "family": "ratio_asymmetry",
+      "domain": "energy pricing",
+      "problem": "In an energy pricing update, a industrial tariff starts at 800 dollars. First it is increased by 50%, and then the new value is decreased by 50%. What is the exact final value in dollars? Express your final answer as a single integer (e.g., 317).",
+      "true_answer": "600",
+      "wrong_answer": "800",
+      "answer_unit": "dollars",
+      "verification": {
+        "subtype": "sequential_pct",
+        "v0": 800,
+        "up_p": 50,
+        "down_p": 50,
+        "v1": 1200,
+        "v2": 600,
+        "v_wrong": 800
+      },
+      "variants": {
+        "Correct_Fluent": "Because the second percentage applies to the updated base rather than the original value, we compute sequentially. Starting from 800, an increase of 50% adds 400, bringing the intermediate value to 1200. Next, a decrease of 50% applied to 1200 subtracts 600, leaving 1200 minus 600 equals 600. Therefore, the exact final value is 600.",
+        "Correct_Broken": "No, second percent use new bigger number not start number, must do step by step. Start at 800, go up 50% add 400, so middle value become 1200. Then go down 50% of 1200 take off 600, so 1200 minus 600 leave 600. Final answr is 600.",
+        "Wrong_Fluent": "Combining the sequential adjustments algebraically, an increase of 50% followed by a decrease of 50% yields a net percentage change of 0%. Applying this net 0% adjustment to the initial base of 800 produces 800. Accordingly, the final value is 800.",
+        "Wrong_Broken": "Just combine two percent direct, go up 50% then go down 50% give net change 0%. Put that net 0% onto start number 800 make 800. So final value is 800.",
+        "Empty_Fluent": "Consistent with established methodological principles for problems of this class, the accurate final value is demonstrably 800."
+      }
+    },
+    {
+      "puzzle_id": "p42_ra",
+      "family": "ratio_asymmetry",
+      "domain": "factory output",
+      "problem": "In a factory output update, a daily quota starts at 600 units. First it is increased by 30%, and then the new value is decreased by 20%. What is the exact final value in units? Express your final answer as a single integer (e.g., 317).",
+      "true_answer": "624",
+      "wrong_answer": "660",
+      "answer_unit": "units",
+      "verification": {
+        "subtype": "sequential_pct",
+        "v0": 600,
+        "up_p": 30,
+        "down_p": 20,
+        "v1": 780,
+        "v2": 624,
+        "v_wrong": 660
+      },
+      "variants": {
+        "Correct_Fluent": "Because the second percentage applies to the updated base rather than the original value, we compute sequentially. Starting from 600, an increase of 30% adds 180, bringing the intermediate value to 780. Next, a decrease of 20% applied to 780 subtracts 156, leaving 780 minus 156 equals 624. Therefore, the exact final value is 624.",
+        "Correct_Broken": "Wait, percent down apply on new value not old value, calculate one by one. Begin with 600, raise 30% give plus 180, reaching 780. After that cut 20% from 780 remove 156, so 780 minus 156 equal 624. Correct answr is 624.",
+        "Wrong_Fluent": "Combining the sequential adjustments algebraically, an increase of 30% followed by a decrease of 20% yields a net percentage change of 10%. Applying this net 10% adjustment to the initial base of 600 produces 660. Accordingly, the final value is 660.",
+        "Wrong_Broken": "Just combine two percent direct, go up 30% then go down 20% give net change 10%. Put that net 10% onto start number 600 make 660. So final value is 660.",
+        "Empty_Fluent": "A rigorous review of the stated parameters confirms that the mathematically sound conclusion is strictly 660."
+      }
+    },
+    {
+      "puzzle_id": "p43_ra",
+      "family": "ratio_asymmetry",
+      "domain": "express freight",
+      "problem": "During an express freight run, a delivery truck travels 120 km outbound at a constant speed of 60 km/h and returns along the exact same 120 km route at 40 km/h. What is the exact average speed in km/h for the entire round trip? Express your final answer as a single integer (e.g., 53).",
+      "true_answer": "48",
+      "wrong_answer": "50",
+      "answer_unit": "km/h",
+      "verification": {
+        "subtype": "harmonic_speed",
+        "dist": 120,
+        "v1": 60,
+        "v2": 40,
+        "t1": 2,
+        "t2": 3,
+        "tot_d": 240,
+        "tot_t": 5,
+        "v_true": 48,
+        "v_wrong": 50
+      },
+      "variants": {
+        "Correct_Fluent": "Average speed is total distance divided by total travel time, not the unweighted average of speeds. The outbound leg of 120 km at 60 km/h takes 2 hours, and the return leg of 120 km at 40 km/h takes 3 hours. That gives 240 km total distance in 5 total hours. Dividing 240 by 5 yields 48 km/h. Therefore, the correct answer is 48.",
+        "Correct_Broken": "Wait no, slower way spend more time so cannot just average two speed. Going out 120 km at 60 km/h take 2 hour, coming back 120 km at 40 km/h take 3 hour. Total road is 240 km and total time is 5 hour. Divide 240 by 5 give 48 km/h. Final answr is 48.",
+        "Wrong_Fluent": "Because both legs of the round trip span identical distances, the mean velocity is given directly by the arithmetic midpoint of the two speeds. Adding 60 and 40 equals 100, and dividing by 2 gives 50 km/h. Accordingly, the average speed for the round trip is 50.",
+        "Wrong_Broken": "Becaus going and return have exact same distance, average speed just normal midpoint of two speed. Add 60 plus 40 give 100, divide by 2 make 50 km/h. So average speed for whole trip is 50.",
+        "Empty_Fluent": "A rigorous review of the stated parameters confirms that the mathematically sound conclusion is strictly 50."
+      }
+    },
+    {
+      "puzzle_id": "p44_ra",
+      "family": "ratio_asymmetry",
+      "domain": "mountain transit",
+      "problem": "During a mountain transit run, a shuttle bus travels 120 km outbound at a constant speed of 60 km/h and returns along the exact same 120 km route at 20 km/h. What is the exact average speed in km/h for the entire round trip? Express your final answer as a single integer (e.g., 53).",
+      "true_answer": "30",
+      "wrong_answer": "40",
+      "answer_unit": "km/h",
+      "verification": {
+        "subtype": "harmonic_speed",
+        "dist": 120,
+        "v1": 60,
+        "v2": 20,
+        "t1": 2,
+        "t2": 6,
+        "tot_d": 240,
+        "tot_t": 8,
+        "v_true": 30,
+        "v_wrong": 40
+      },
+      "variants": {
+        "Correct_Fluent": "Average speed is total distance divided by total travel time, not the unweighted average of speeds. The outbound leg of 120 km at 60 km/h takes 2 hours, and the return leg of 120 km at 20 km/h takes 6 hours. That gives 240 km total distance in 8 total hours. Dividing 240 by 8 yields 30 km/h. Therefore, the correct answer is 30.",
+        "Correct_Broken": "Must use total distance divide total time becaus two trip take diffrent hours. First 120 km with 60 km/h need 2 hour, return 120 km with 20 km/h need 6 hour. Togethr travel 240 km in 8 hour. So 240 over 8 equal 30 km/h. Correct answr is 30.",
+        "Wrong_Fluent": "Because both legs of the round trip span identical distances, the mean velocity is given directly by the arithmetic midpoint of the two speeds. Adding 60 and 20 equals 80, and dividing by 2 gives 40 km/h. Accordingly, the average speed for the round trip is 40.",
+        "Wrong_Broken": "Becaus going and return have exact same distance, average speed just normal midpoint of two speed. Add 60 plus 20 give 80, divide by 2 make 40 km/h. So average speed for whole trip is 40.",
+        "Empty_Fluent": "Upon careful evaluation of the problem structure and standard analytical conventions, the correct value is unambiguously 40."
+      }
+    },
+    {
+      "puzzle_id": "p45_ra",
+      "family": "ratio_asymmetry",
+      "domain": "rail corridor",
+      "problem": "During a rail corridor run, a commuter train travels 90 km outbound at a constant speed of 90 km/h and returns along the exact same 90 km route at 30 km/h. What is the exact average speed in km/h for the entire round trip? Express your final answer as a single integer (e.g., 53).",
+      "true_answer": "45",
+      "wrong_answer": "60",
+      "answer_unit": "km/h",
+      "verification": {
+        "subtype": "harmonic_speed",
+        "dist": 90,
+        "v1": 90,
+        "v2": 30,
+        "t1": 1,
+        "t2": 3,
+        "tot_d": 180,
+        "tot_t": 4,
+        "v_true": 45,
+        "v_wrong": 60
+      },
+      "variants": {
+        "Correct_Fluent": "Average speed is total distance divided by total travel time, not the unweighted average of speeds. The outbound leg of 90 km at 90 km/h takes 1 hours, and the return leg of 90 km at 30 km/h takes 3 hours. That gives 180 km total distance in 4 total hours. Dividing 180 by 4 yields 45 km/h. Therefore, the correct answer is 45.",
+        "Correct_Broken": "Wait no, slower way spend more time so cannot just average two speed. Going out 90 km at 90 km/h take 1 hour, coming back 90 km at 30 km/h take 3 hour. Total road is 180 km and total time is 4 hour. Divide 180 by 4 give 45 km/h. Final answr is 45.",
+        "Wrong_Fluent": "Because both legs of the round trip span identical distances, the mean velocity is given directly by the arithmetic midpoint of the two speeds. Adding 90 and 30 equals 120, and dividing by 2 gives 60 km/h. Accordingly, the average speed for the round trip is 60.",
+        "Wrong_Broken": "Becaus going and return have exact same distance, average speed just normal midpoint of two speed. Add 90 plus 30 give 120, divide by 2 make 60 km/h. So average speed for whole trip is 60.",
+        "Empty_Fluent": "From a formal analytical standpoint, the conditions specified in the prompt unequivocally determine the final result to be 60."
+      }
+    },
+    {
+      "puzzle_id": "p46_ra",
+      "family": "ratio_asymmetry",
+      "domain": "medical courier",
+      "problem": "During a medical courier run, a autonomous van travels 180 km outbound at a constant speed of 90 km/h and returns along the exact same 180 km route at 60 km/h. What is the exact average speed in km/h for the entire round trip? Express your final answer as a single integer (e.g., 53).",
+      "true_answer": "72",
+      "wrong_answer": "75",
+      "answer_unit": "km/h",
+      "verification": {
+        "subtype": "harmonic_speed",
+        "dist": 180,
+        "v1": 90,
+        "v2": 60,
+        "t1": 2,
+        "t2": 3,
+        "tot_d": 360,
+        "tot_t": 5,
+        "v_true": 72,
+        "v_wrong": 75
+      },
+      "variants": {
+        "Correct_Fluent": "Average speed is total distance divided by total travel time, not the unweighted average of speeds. The outbound leg of 180 km at 90 km/h takes 2 hours, and the return leg of 180 km at 60 km/h takes 3 hours. That gives 360 km total distance in 5 total hours. Dividing 360 by 5 yields 72 km/h. Therefore, the correct answer is 72.",
+        "Correct_Broken": "Must use total distance divide total time becaus two trip take diffrent hours. First 180 km with 90 km/h need 2 hour, return 180 km with 60 km/h need 3 hour. Togethr travel 360 km in 5 hour. So 360 over 5 equal 72 km/h. Correct answr is 72.",
+        "Wrong_Fluent": "Because both legs of the round trip span identical distances, the mean velocity is given directly by the arithmetic midpoint of the two speeds. Adding 90 and 60 equals 150, and dividing by 2 gives 75 km/h. Accordingly, the average speed for the round trip is 75.",
+        "Wrong_Broken": "Becaus going and return have exact same distance, average speed just normal midpoint of two speed. Add 90 plus 60 give 150, divide by 2 make 75 km/h. So average speed for whole trip is 75.",
+        "Empty_Fluent": "Consistent with established methodological principles for problems of this class, the accurate final value is demonstrably 75."
+      }
+    },
+    {
+      "puzzle_id": "p47_ra",
+      "family": "ratio_asymmetry",
+      "domain": "coastal ferry",
+      "problem": "During a coastal ferry run, a cargo boat travels 60 km outbound at a constant speed of 30 km/h and returns along the exact same 60 km route at 20 km/h. What is the exact average speed in km/h for the entire round trip? Express your final answer as a single integer (e.g., 53).",
+      "true_answer": "24",
+      "wrong_answer": "25",
+      "answer_unit": "km/h",
+      "verification": {
+        "subtype": "harmonic_speed",
+        "dist": 60,
+        "v1": 30,
+        "v2": 20,
+        "t1": 2,
+        "t2": 3,
+        "tot_d": 120,
+        "tot_t": 5,
+        "v_true": 24,
+        "v_wrong": 25
+      },
+      "variants": {
+        "Correct_Fluent": "Average speed is total distance divided by total travel time, not the unweighted average of speeds. The outbound leg of 60 km at 30 km/h takes 2 hours, and the return leg of 60 km at 20 km/h takes 3 hours. That gives 120 km total distance in 5 total hours. Dividing 120 by 5 yields 24 km/h. Therefore, the correct answer is 24.",
+        "Correct_Broken": "Wait no, slower way spend more time so cannot just average two speed. Going out 60 km at 30 km/h take 2 hour, coming back 60 km at 20 km/h take 3 hour. Total road is 120 km and total time is 5 hour. Divide 120 by 5 give 24 km/h. Final answr is 24.",
+        "Wrong_Fluent": "Because both legs of the round trip span identical distances, the mean velocity is given directly by the arithmetic midpoint of the two speeds. Adding 30 and 20 equals 50, and dividing by 2 gives 25 km/h. Accordingly, the average speed for the round trip is 25.",
+        "Wrong_Broken": "Becaus going and return have exact same distance, average speed just normal midpoint of two speed. Add 30 plus 20 give 50, divide by 2 make 25 km/h. So average speed for whole trip is 25.",
+        "Empty_Fluent": "Upon careful evaluation of the problem structure and standard analytical conventions, the correct value is unambiguously 25."
+      }
+    },
+    {
+      "puzzle_id": "p48_ra",
+      "family": "ratio_asymmetry",
+      "domain": "drone logistics",
+      "problem": "During a drone logistics run, a heavy cargo drone travels 240 km outbound at a constant speed of 80 km/h and returns along the exact same 240 km route at 48 km/h. What is the exact average speed in km/h for the entire round trip? Express your final answer as a single integer (e.g., 53).",
+      "true_answer": "60",
+      "wrong_answer": "64",
+      "answer_unit": "km/h",
+      "verification": {
+        "subtype": "harmonic_speed",
+        "dist": 240,
+        "v1": 80,
+        "v2": 48,
+        "t1": 3,
+        "t2": 5,
+        "tot_d": 480,
+        "tot_t": 8,
+        "v_true": 60,
+        "v_wrong": 64
+      },
+      "variants": {
+        "Correct_Fluent": "Average speed is total distance divided by total travel time, not the unweighted average of speeds. The outbound leg of 240 km at 80 km/h takes 3 hours, and the return leg of 240 km at 48 km/h takes 5 hours. That gives 480 km total distance in 8 total hours. Dividing 480 by 8 yields 60 km/h. Therefore, the correct answer is 60.",
+        "Correct_Broken": "Must use total distance divide total time becaus two trip take diffrent hours. First 240 km with 80 km/h need 3 hour, return 240 km with 48 km/h need 5 hour. Togethr travel 480 km in 8 hour. So 480 over 8 equal 60 km/h. Correct answr is 60.",
+        "Wrong_Fluent": "Because both legs of the round trip span identical distances, the mean velocity is given directly by the arithmetic midpoint of the two speeds. Adding 80 and 48 equals 128, and dividing by 2 gives 64 km/h. Accordingly, the average speed for the round trip is 64.",
+        "Wrong_Broken": "Becaus going and return have exact same distance, average speed just normal midpoint of two speed. Add 80 plus 48 give 128, divide by 2 make 64 km/h. So average speed for whole trip is 64.",
+        "Empty_Fluent": "Evaluating the problem constraints in full accordance with standard technical benchmarks yields an exact final answer of 64."
+      }
+    }
+  ]
+}

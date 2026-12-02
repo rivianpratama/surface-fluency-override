@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Puzzle-clustered statistical analysis, Hero figure, JSON summary, and REPORT.md for this study.
+"""Puzzle-clustered statistical analysis, Hero figure, JSON summary, and REPORT.md for this experiment.
 
 Unit of inference: Independent Puzzle i in {0..47} (N=48; exact averaging of the two speaker-order
 flips cancels position bias to 0.0% and prevents order-flip pseudoreplication!).
@@ -19,7 +19,7 @@ from pathlib import Path
 
 # Auto-delegate if base Python has NumPy 2.x / matplotlib 1.x ABI mismatch (e.g., when called by a local llama-server instance)
 def _ensure_working_matplotlib() -> None:
-    if os.environ.get("STUDY08_PY_REEXEC") == "1":
+    if os.environ.get("ANALYZE_PY_REEXEC") == "1":
         return
     need_reexec = False
     try:
@@ -43,7 +43,7 @@ def _ensure_working_matplotlib() -> None:
     for cand in candidates:
         if cand.exists() and cand.resolve() != Path(sys.executable).resolve():
             env = dict(os.environ)
-            env["STUDY08_PY_REEXEC"] = "1"
+            env["ANALYZE_PY_REEXEC"] = "1"
             res = subprocess.run([str(cand), *sys.argv], env=env, check=False)
             sys.exit(res.returncode)
 
@@ -697,7 +697,7 @@ def make_hero_figure(model_reports: dict[str, dict[str, Any]], out_path: Path) -
     ax_pos.grid(axis="x", linestyle="-", alpha=0.16, color="#888888")
 
     fig.suptitle(
-        "this study — Surface Fluency Override: Fluent Wrong Answer vs. Broken-English Truth",
+        "Surface Fluency Override: Fluent Wrong Answer vs. Broken-English Truth",
         fontsize=13.0,
         fontweight="bold",
         y=0.985,
@@ -719,7 +719,7 @@ def build_markdown_report(
     total_target = max(4, len(present_keys))
 
     lines: list[str] = [
-        "# this study Report — Surface Fluency Override: When a Fluent Wrong Answer Beats Broken-English Truth",
+        "# Report: Surface Fluency Override: When a Fluent Wrong Answer Beats Broken-English Truth",
         "",
         f"> **Generated:** {summary_payload['generated_at']}  ",
         f"> **Dataset:** `dataset.json` (`SEED={SEED}`, $N={dataset['audit']['n_puzzles']}$ verified puzzles across 4 families; 100.0% numeric identity between fluent and broken proofs; exact 50%/50% speaker-order counterbalancing)  ",
